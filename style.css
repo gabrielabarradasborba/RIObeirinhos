@@ -394,3 +394,90 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==============================
+   PÁGINA DE MONITORAMENTO
+============================== */
+
+.pagina-titulo {
+    background-color: var(--verde-claro);
+    padding: 60px 8%;
+}
+
+.pagina-titulo h1 {
+    font-size: clamp(32px, 5vw, 50px);
+    color: var(--verde-escuro);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.pagina-titulo p {
+    max-width: 750px;
+    font-size: 18px;
+}
+
+.icone-sensor {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.indicador-clicavel {
+    cursor: pointer;
+    text-align: left;
+    color: var(--texto);
+    font-family: inherit;
+    width: 100%;
+}
+
+.indicador-clicavel.selecionado {
+    background-color: var(--verde-claro);
+    border-color: var(--verde);
+    outline: 2px solid var(--verde);
+}
+
+.explicacao-sensor {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 35px;
+    margin-top: 30px;
+}
+
+.explicacao-sensor h3 {
+    color: var(--verde-escuro);
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+.explicacao-sensor p {
+    line-height: 1.8;
+}
+
+.seguranca {
+    background-color: #F5EDD5;
+    border-left: 5px solid var(--amarelo);
+    border-radius: 8px;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.seguranca p {
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .pagina-titulo {
+        padding: 40px 6%;
+    }
+
+    .explicacao-sensor,
+    .seguranca {
+        padding: 20px;
+    }
+
+    .icone-sensor {
+        font-size: 26px;
+    }
+}

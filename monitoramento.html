@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento | RIObeirinhos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="index.html">
+            <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="monitoramento.html" class="ativo">Monitoramento</a>
+            <a href="mapa.html">Mapa do rio</a>
+            <a href="alertas.html">Alertas</a>
+            <a href="ajudar.html">Como ajudar</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="denunciar.html" class="botao">Denunciar</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="pagina-titulo">
+            <span class="etiqueta">Monitoramento ambiental</span>
+            <h1>Como está o nosso rio?</h1>
+            <p>
+                Conheça as características da água do Capibaribe
+                e entenda o que cada medição significa.
+            </p>
+        </section>
+
+        <section class="situacao">
+
+            <p class="aviso" id="fonte-dados">
+                Dados simulados para demonstração.
+                A integração com os sensores está em desenvolvimento.
+            </p>
+
+            <h2>Indicadores da qualidade da água</h2>
+
+            <p>Clique em um indicador para entender seu resultado.</p>
+
+            <div class="indicadores">
+
+                <button class="indicador indicador-clicavel"
+                    data-sensor="temperatura">
+                    <span class="icone-sensor">🌡️</span>
+                    <h3>Temperatura</h3>
+                    <strong id="temperatura">--</strong>
+                    <p>Entenda esse resultado →</p>
+                </button>
+
+                <button class="indicador indicador-clicavel"
+                    data-sensor="ph">
+                    <span class="icone-sensor">💧</span>
+                    <h3>pH</h3>
+                    <strong id="ph">--</strong>
+                    <p>Entenda esse resultado →</p>
+                </button>
+
+                <button class="indicador indicador-clicavel"
+                    data-sensor="turbidez">
+                    <span class="icone-sensor">🌊</span>
+                    <h3>Turbidez</h3>
+                    <strong id="turbidez">--</strong>
+                    <p>Entenda esse resultado →</p>
+                </button>
+
+                <button class="indicador indicador-clicavel"
+                    data-sensor="condutividade">
+                    <span class="icone-sensor">⚡</span>
+                    <h3>Condutividade</h3>
+                    <strong id="condutividade">--</strong>
+                    <p>Entenda esse resultado →</p>
+                </button>
+
+            </div>
+
+            <section class="explicacao-sensor" aria-live="polite">
+
+                <h2 id="sensor-titulo">Entenda os indicadores</h2>
+
+                <h3>O que esse número significa?</h3>
+                <p id="sensor-significado">
+                    Selecione um dos indicadores acima.
+                </p>
+
+                <h3>Por que isso importa para o rio?</h3>
+                <p id="sensor-impacto">
+                    Cada parâmetro ajuda a compreender
+                    as condições ambientais da água.
+                </p>
+
+                <h3>O que isso significa para você?</h3>
+                <p id="sensor-orientacao">
+                    Entenda os resultados antes de tirar conclusões.
+                </p>
+
+            </section>
+
+            <section class="seguranca">
+                <h2>Posso entrar na água?</h2>
+
+                <p>
+                    Os sensores do RIObeirinhos não são suficientes
+                    para determinar se a água está própria para banho
+                    ou consumo.
+                </p>
+
+                <p>
+                    Mesmo quando os indicadores parecem normais,
+                    a água pode conter bactérias, vírus, parasitas
+                    e outras substâncias prejudiciais à saúde.
+                </p>
+
+                <p>
+                    Consulte as avaliações oficiais dos órgãos
+                    ambientais antes de entrar na água.
+                </p>
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <img src="assets/logo.png" alt="RIObeirinhos">
+        <p>Tecnologia a favor do nosso rio.</p>
+        <p>Projeto acadêmico — CESAR School</p>
+        <p>&copy; 2026 RIObeirinhos</p>
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
