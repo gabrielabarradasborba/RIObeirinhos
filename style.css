@@ -874,3 +874,124 @@ h2 {
     }
 
 }
+
+
+/* ==============================
+   PÁGINA SOBRE NÓS
+============================== */
+
+.sobre-projeto {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.texto-sobre p {
+    margin-top: 18px;
+    line-height: 1.8;
+}
+
+.marca-projeto {
+    background-color: var(--verde-claro);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+}
+
+.marca-projeto img {
+    width: 100%;
+    max-width: 300px;
+}
+
+.marca-projeto p {
+    margin-top: 20px;
+    color: var(--verde-escuro);
+    font-size: 14px;
+}
+
+.fluxo-projeto {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 35px 0;
+}
+
+.etapa-projeto {
+    padding: 25px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--verde);
+    border-radius: 8px;
+}
+
+.etapa-projeto span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--verde);
+    margin-bottom: 15px;
+}
+
+.etapa-projeto h3 {
+    color: var(--verde-escuro);
+    margin-bottom: 12px;
+}
+
+.etapa-projeto p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tecnologias-projeto {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.tecnologias-projeto article {
+    background-color: var(--branco);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+}
+
+.tecnologias-projeto h3 {
+    color: var(--verde-escuro);
+    margin-bottom: 18px;
+}
+
+.tecnologias-projeto ul {
+    padding-left: 20px;
+}
+
+.tecnologias-projeto li {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 1000px) {
+
+    .fluxo-projeto {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .sobre-projeto,
+    .fluxo-projeto,
+    .tecnologias-projeto {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-projeto {
+        gap: 25px;
+    }
+
+    .marca-projeto {
+        padding: 25px;
+    }
+
+}
