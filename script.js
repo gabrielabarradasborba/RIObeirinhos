@@ -1,4 +1,8 @@
 
+// ==============================
+// MONITORAMENTO DOS SENSORES
+// ==============================
+
 function formatarNumero(valor) {
     return valor.toLocaleString("pt-BR");
 }
@@ -126,3 +130,89 @@ async function carregarMedicoes() {
 }
 
 document.addEventListener("DOMContentLoaded", carregarMedicoes);
+
+
+// ==============================
+// MAPA INTERATIVO
+// ==============================
+
+function iniciarMapa() {
+
+    const elementoMapa = document.getElementById("mapa");
+
+    if (!elementoMapa) {
+        return;
+    }
+
+    if (typeof L === "undefined") {
+        elementoMapa.textContent =
+            "Não foi possível carregar o mapa.";
+        return;
+    }
+
+    // Centralização inicial do mapa
+
+    const mapa = L.map("mapa").setView(
+        [-8.055, -34.907], 13
+    );
+
+    // Carregamento do OpenStreetMap
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            maxZoom: 19
+        }
+    ).addTo(mapa);
+
+
+    // Identificação das coordenadas ao clicar
+
+    mapa.on("click", function(evento) {
+
+        const latitude = evento.latlng.lat.toFixed(6);
+        const longitude = evento.latlng.lng.toFixed(6);
+
+        L.popup()
+            .setLatLng(evento.latlng)
+            .setContent(
+                "<strong>Coordenadas do ponto</strong>" +
+                "<br>Latitude: " + latitude +
+                "<br>Longitude: " + longitude
+            )
+            .openOn(mapa);
+
+    });
+
+
+    // Pontos de monitoramento e ocorrências
+
+    const pontos = [];
+
+    pontos.forEach(ponto => {
+
+        L.circleMarker(
+            [ponto.latitude, ponto.longitude],
+            {
+                radius: 10,
+                color: "#FFFFFF",
+                weight: 3,
+                fillColor: ponto.cor,
+                fillOpacity: 0.9
+            }
+        )
+        .addTo(mapa)
+        .bindPopup(
+            `<strong>${ponto.nome}</strong>
+            <p>${ponto.descricao}</p>`
+        );
+
+    });
+
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    iniciarMapa
+);
