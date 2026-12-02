@@ -667,3 +667,107 @@ h2 {
     }
 
 }
+
+
+/* ==============================
+   FORMULÁRIO DE DENÚNCIAS
+============================== */
+
+.area-denuncia {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.formulario label {
+    font-weight: 600;
+    color: var(--verde-escuro);
+    margin-top: 10px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #B9CCC5;
+    border-radius: 6px;
+    background-color: var(--fundo);
+    color: var(--texto);
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+}
+
+.formulario small {
+    font-size: 12px;
+    color: #526B65;
+}
+
+.formulario button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#preview-foto {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#status-localizacao,
+#mensagem-denuncia {
+    color: var(--verde-escuro);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.orientacoes-denuncia {
+    background-color: var(--verde-claro);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.orientacoes-denuncia h3 {
+    color: var(--verde-escuro);
+    margin-top: 25px;
+    margin-bottom: 8px;
+}
+
+.orientacoes-denuncia p {
+    font-size: 14px;
+}
+
+@media (max-width: 800px) {
+
+    .area-denuncia {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario,
+    .orientacoes-denuncia {
+        padding: 20px;
+    }
+
+}

@@ -333,3 +333,271 @@ document.addEventListener(
     "DOMContentLoaded",
     iniciarAlertas
 );
+
+
+// ==============================
+// REGISTRO DE OCORRÊNCIAS
+// ==============================
+
+function iniciarDenuncias() {
+
+    const formulario = document.getElementById("form-denuncia");
+
+    if (!formulario) {
+        return;
+    }
+
+    const campoLocalizacao =
+        document.getElementById("localizacao");
+
+    const botaoLocalizacao =
+        document.getElementById("obter-localizacao");
+
+    const statusLocalizacao =
+        document.getElementById("status-localizacao");
+
+    const campoFoto =
+        document.getElementById("foto");
+
+    const previewFoto =
+        document.getElementById("preview-foto");
+
+    const mensagem =
+        document.getElementById("mensagem-denuncia");
+
+    let coordenadas = null;
+    let fotoBase64 = null;
+    let carregandoFoto = false;
+
+
+    // LOCALIZAÇÃO POR GPS
+
+    campoLocalizacao.addEventListener("input", () => {
+        coordenadas = null;
+        statusLocalizacao.textContent = "";
+    });
+
+    botaoLocalizacao.addEventListener("click", () => {
+
+        if (!navigator.geolocation) {
+
+            statusLocalizacao.textContent =
+                "Seu navegador não oferece suporte à localização.";
+
+            return;
+        }
+
+        statusLocalizacao.textContent =
+            "Buscando sua localização...";
+
+        botaoLocalizacao.disabled = true;
+
+        navigator.geolocation.getCurrentPosition(
+
+            posicao => {
+
+                coordenadas = {
+                    latitude: posicao.coords.latitude,
+                    longitude: posicao.coords.longitude
+                };
+
+                campoLocalizacao.value =
+                    coordenadas.latitude.toFixed(6) + ", " +
+                    coordenadas.longitude.toFixed(6);
+
+                statusLocalizacao.textContent =
+                    "Localização obtida com sucesso.";
+
+                botaoLocalizacao.disabled = false;
+
+            },
+
+            erro => {
+
+                coordenadas = null;
+
+                statusLocalizacao.textContent =
+                    "Não foi possível obter sua localização. Informe o endereço manualmente.";
+
+                botaoLocalizacao.disabled = false;
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+
+        );
+
+    });
+
+
+    // ANEXAR E VISUALIZAR FOTOGRAFIA
+
+    campoFoto.addEventListener("change", () => {
+
+        const arquivo = campoFoto.files[0];
+
+        fotoBase64 = null;
+        previewFoto.hidden = true;
+        mensagem.textContent = "";
+        carregandoFoto = false;
+
+        if (!arquivo) {
+            return;
+        }
+
+        const formatosPermitidos = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!formatosPermitidos.includes(arquivo.type)) {
+
+            mensagem.textContent =
+                "Selecione uma imagem JPG, PNG ou WEBP.";
+
+            campoFoto.value = "";
+            return;
+
+        }
+
+        if (arquivo.size > 2 * 1024 * 1024) {
+
+            mensagem.textContent =
+                "A fotografia deve ter no máximo 2 MB.";
+
+            campoFoto.value = "";
+            return;
+
+        }
+
+        const leitor = new FileReader();
+
+        carregandoFoto = true;
+
+        leitor.onload = evento => {
+
+            if (campoFoto.files[0] !== arquivo) {
+                return;
+            }
+
+            fotoBase64 = evento.target.result;
+
+            previewFoto.src = fotoBase64;
+            previewFoto.hidden = false;
+
+            carregandoFoto = false;
+
+        };
+
+        leitor.onerror = () => {
+
+            carregandoFoto = false;
+            campoFoto.value = "";
+
+            mensagem.textContent =
+                "Não foi possível carregar a fotografia.";
+
+        };
+
+        leitor.readAsDataURL(arquivo);
+
+    });
+
+
+    // REGISTRAR OCORRÊNCIA
+
+    formulario.addEventListener("submit", evento => {
+
+        evento.preventDefault();
+
+        if (carregandoFoto || botaoLocalizacao.disabled) {
+
+            mensagem.textContent =
+                "Aguarde o carregamento antes de registrar.";
+
+            return;
+        }
+
+        const descricao =
+            document.getElementById("descricao").value.trim();
+
+        const localizacao = campoLocalizacao.value.trim();
+
+        if (!descricao || !localizacao) {
+
+            mensagem.textContent =
+                "Preencha a descrição e a localização.";
+
+            return;
+
+        }
+
+        const ocorrencia = {
+
+            id: Date.now(),
+
+            tipo: document.getElementById(
+                "tipo-ocorrencia"
+            ).value,
+
+            descricao: descricao,
+
+            localizacao: localizacao,
+
+            coordenadas: coordenadas,
+
+            foto: fotoBase64,
+
+            data: new Date().toISOString(),
+
+            status: "Aguardando avaliação"
+
+        };
+
+        try {
+
+            const ocorrencias = JSON.parse(
+                localStorage.getItem("riobeirinhos_ocorrencias")
+                || "[]"
+            );
+
+            ocorrencias.push(ocorrencia);
+
+            localStorage.setItem(
+                "riobeirinhos_ocorrencias",
+                JSON.stringify(ocorrencias)
+            );
+
+            formulario.reset();
+
+            coordenadas = null;
+            fotoBase64 = null;
+
+            previewFoto.hidden = true;
+            previewFoto.removeAttribute("src");
+
+            statusLocalizacao.textContent = "";
+
+            mensagem.textContent =
+                "Ocorrência salva neste navegador com sucesso! Obrigado por ajudar a cuidar do Capibaribe.";
+
+        } catch (erro) {
+
+            mensagem.textContent =
+                "Não foi possível salvar. O armazenamento do navegador pode estar cheio.";
+
+        }
+
+    });
+
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    iniciarDenuncias
+);

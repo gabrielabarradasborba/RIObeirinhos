@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denunciar | RIObeirinhos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="index.html">
+            <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="monitoramento.html">Monitoramento</a>
+            <a href="mapa.html">Mapa do rio</a>
+            <a href="alertas.html">Alertas</a>
+            <a href="ajudar.html">Como ajudar</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="denunciar.html" class="botao">Denunciar</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="pagina-titulo">
+            <span class="etiqueta">Participação cidadã</span>
+
+            <h1>Ajude a cuidar do Capibaribe</h1>
+
+            <p>
+                Encontrou lixo, descarte irregular ou alguma
+                alteração na água? Registre uma ocorrência.
+            </p>
+        </section>
+
+        <section class="situacao">
+
+            <p class="aviso">
+                Este formulário faz parte de um protótipo acadêmico.
+                Os registros ficam armazenados apenas neste navegador
+                e não são encaminhados aos órgãos ambientais.
+            </p>
+
+            <div class="area-denuncia">
+
+                <form id="form-denuncia" class="formulario">
+
+                    <h2>Registrar ocorrência</h2>
+
+                    <label for="tipo-ocorrencia">
+                        Tipo de ocorrência *
+                    </label>
+
+                    <select id="tipo-ocorrencia" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="Descarte de lixo">Descarte de lixo</option>
+                        <option value="Despejo de esgoto">Despejo de esgoto</option>
+                        <option value="Alteração na cor da água">Alteração na cor da água</option>
+                        <option value="Mau cheiro">Mau cheiro</option>
+                        <option value="Mortandade de peixes">Mortandade de peixes</option>
+                        <option value="Presença de óleo">Presença de óleo</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+
+                    <label for="descricao">
+                        Descreva o que aconteceu *
+                    </label>
+
+                    <textarea
+                        id="descricao"
+                        rows="5"
+                        maxlength="1000"
+                        placeholder="Conte o que você encontrou..."
+                        required></textarea>
+
+                    <label for="localizacao">
+                        Localização da ocorrência *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="localizacao"
+                        placeholder="Bairro, rua ou ponto de referência"
+                        required>
+
+                    <button
+                        type="button"
+                        id="obter-localizacao"
+                        class="botao-secundario">
+                        Usar minha localização atual
+                    </button>
+
+                    <p id="status-localizacao" aria-live="polite"></p>
+
+                    <label for="foto">
+                        Fotografia da ocorrência (opcional)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="foto"
+                        accept="image/jpeg,image/png,image/webp">
+
+                    <small>
+                        Formatos JPG, PNG ou WEBP. Máximo de 2 MB.
+                    </small>
+
+                    <img
+                        id="preview-foto"
+                        alt="Prévia da fotografia anexada"
+                        hidden>
+
+                    <p>
+                        Evite fotografar pessoas, documentos
+                        ou informações pessoais.
+                    </p>
+
+                    <button type="submit" class="botao">
+                        Registrar ocorrência
+                    </button>
+
+                    <p id="mensagem-denuncia" role="status"></p>
+
+                </form>
+
+                <aside class="orientacoes-denuncia">
+
+                    <h2>Antes de registrar</h2>
+
+                    <h3>Priorize sua segurança</h3>
+                    <p>
+                        Não entre no rio nem se aproxime de
+                        locais perigosos para fotografar.
+                    </p>
+
+                    <h3>Seja específico</h3>
+                    <p>
+                        Informe o local e descreva o problema
+                        com o máximo de clareza possível.
+                    </p>
+
+                    <h3>Preserve sua privacidade</h3>
+                    <p>
+                        Não é necessário informar seu nome,
+                        telefone ou documento.
+                    </p>
+
+                    <h3>Denúncias oficiais</h3>
+                    <p>
+                        Este protótipo não substitui os canais
+                        oficiais de denúncia ambiental.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <img src="assets/logo.png" alt="RIObeirinhos">
+        <p>Tecnologia a favor do nosso rio.</p>
+        <p>Projeto acadêmico — CESAR School</p>
+        <p>&copy; 2026 RIObeirinhos</p>
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
