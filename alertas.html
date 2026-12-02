@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alertas | RIObeirinhos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="index.html">
+            <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+            <a href="index.html">Início</a>
+            <a href="monitoramento.html">Monitoramento</a>
+            <a href="mapa.html">Mapa do rio</a>
+            <a href="alertas.html" class="ativo">Alertas</a>
+            <a href="ajudar.html">Como ajudar</a>
+            <a href="sobre.html">Sobre nós</a>
+            <a href="denunciar.html" class="botao">Denunciar</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="pagina-titulo">
+            <span class="etiqueta">Acompanhamento ambiental</span>
+
+            <h1>Alertas do nosso rio</h1>
+
+            <p>
+                Acompanhe alterações nas condições da água
+                e entenda quais situações precisam de atenção.
+            </p>
+        </section>
+
+        <section class="situacao">
+
+            <p class="aviso">
+                Os alertas apresentados são simulados
+                para demonstração do projeto.
+            </p>
+
+            <h2>Resumo dos alertas</h2>
+
+            <div class="resumo-alertas">
+
+                <article class="contador-alerta baixa">
+                    <h3>Prioridade baixa</h3>
+                    <strong id="total-baixa">0</strong>
+                </article>
+
+                <article class="contador-alerta media">
+                    <h3>Prioridade média</h3>
+                    <strong id="total-media">0</strong>
+                </article>
+
+                <article class="contador-alerta alta">
+                    <h3>Prioridade alta</h3>
+                    <strong id="total-alta">0</strong>
+                </article>
+
+            </div>
+
+            <h2>Ocorrências identificadas</h2>
+
+            <div class="filtros-alertas">
+
+                <button class="filtro ativo"
+                    data-prioridade="todos">
+                    Todos
+                </button>
+
+                <button class="filtro"
+                    data-prioridade="baixa">
+                    Baixa
+                </button>
+
+                <button class="filtro"
+                    data-prioridade="media">
+                    Média
+                </button>
+
+                <button class="filtro"
+                    data-prioridade="alta">
+                    Alta
+                </button>
+
+            </div>
+
+            <div id="lista-alertas" aria-live="polite"></div>
+
+            <section class="explicacao-sensor">
+
+                <h2>Como os alertas serão gerados?</h2>
+
+                <p>
+                    O RIObeirinhos foi projetado para comparar
+                    as medições dos sensores com o comportamento
+                    habitual da água do rio.
+                </p>
+
+                <p>
+                    A proposta utiliza a mediana móvel para
+                    identificar alterações nos parâmetros
+                    monitorados e auxiliar na classificação
+                    das ocorrências por prioridade.
+                </p>
+
+                <p>
+                    Os alertas não representam um diagnóstico
+                    definitivo de poluição e precisam ser
+                    avaliados considerando o contexto ambiental.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <img src="assets/logo.png" alt="RIObeirinhos">
+        <p>Tecnologia a favor do nosso rio.</p>
+        <p>Projeto acadêmico — CESAR School</p>
+        <p>&copy; 2026 RIObeirinhos</p>
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

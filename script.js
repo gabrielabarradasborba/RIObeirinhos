@@ -216,3 +216,120 @@ document.addEventListener(
     "DOMContentLoaded",
     iniciarMapa
 );
+
+
+// ==============================
+// SISTEMA DE ALERTAS
+// ==============================
+
+function iniciarAlertas() {
+
+    const lista = document.getElementById("lista-alertas");
+
+    if (!lista) {
+        return;
+    }
+
+    const nomesPrioridades = {
+        baixa: "Baixa",
+        media: "Média",
+        alta: "Alta"
+    };
+
+    const prioridades = ["baixa", "media", "alta"];
+
+    prioridades.forEach(prioridade => {
+
+        const quantidade = alertas.filter(
+            alerta => alerta.prioridade === prioridade
+        ).length;
+
+        document.getElementById(
+            "total-" + prioridade
+        ).textContent = quantidade;
+
+    });
+
+    function exibirAlertas(filtro) {
+
+        lista.innerHTML = "";
+
+        const filtrados = alertas.filter(alerta => {
+
+            return filtro === "todos" ||
+                alerta.prioridade === filtro;
+
+        });
+
+        if (filtrados.length === 0) {
+
+            lista.innerHTML =
+                "<p>Nenhum alerta encontrado.</p>";
+
+            return;
+        }
+
+        filtrados.forEach(alerta => {
+
+            const artigo = document.createElement("article");
+
+            artigo.className =
+                "cartao-alerta " + alerta.prioridade;
+
+            artigo.innerHTML = `
+                <span class="prioridade">
+                    Prioridade ${nomesPrioridades[alerta.prioridade]}
+                </span>
+
+                <h3>${alerta.titulo}</h3>
+
+                <p>${alerta.descricao}</p>
+
+                <p class="origem-alerta">
+                    Parâmetro: ${alerta.sensor}
+                </p>
+
+                <p class="origem-alerta">
+                    ${alerta.origem}
+                </p>
+            `;
+
+            lista.appendChild(artigo);
+
+        });
+
+    }
+
+    const filtros = document.querySelectorAll(".filtro");
+
+    filtros.forEach(botao => {
+
+        botao.setAttribute(
+            "aria-pressed",
+            String(botao.classList.contains("ativo"))
+        );
+
+        botao.addEventListener("click", () => {
+
+            filtros.forEach(item => {
+                item.classList.remove("ativo");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            botao.classList.add("ativo");
+            botao.setAttribute("aria-pressed", "true");
+
+            exibirAlertas(botao.dataset.prioridade);
+
+        });
+
+    });
+
+    exibirAlertas("todos");
+
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    iniciarAlertas
+);

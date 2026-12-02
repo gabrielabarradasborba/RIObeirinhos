@@ -544,3 +544,126 @@ h2 {
 #mapa {
     background-color: #F8F7F2;
 }
+
+
+/* ==============================
+   SISTEMA DE ALERTAS
+============================== */
+
+.resumo-alertas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0 40px;
+}
+
+.baixa {
+    --cor-alerta: #278344;
+    --fundo-alerta: #E5F2E7;
+}
+
+.media {
+    --cor-alerta: #946B13;
+    --fundo-alerta: #FFF2CE;
+}
+
+.alta {
+    --cor-alerta: #C93838;
+    --fundo-alerta: #FCE5E5;
+}
+
+.contador-alerta {
+    background-color: var(--fundo-alerta);
+    border: 1px solid var(--cor-alerta);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.contador-alerta h3 {
+    color: var(--cor-alerta);
+    font-size: 16px;
+}
+
+.contador-alerta strong {
+    display: block;
+    font-size: 40px;
+    color: var(--cor-alerta);
+}
+
+.filtros-alertas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filtro {
+    background-color: var(--branco);
+    color: var(--verde-escuro);
+    border: 1px solid var(--verde);
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filtro:hover {
+    background-color: var(--verde-claro);
+}
+
+.filtro.ativo {
+    background-color: var(--verde);
+    color: var(--branco);
+}
+
+#lista-alertas {
+    display: grid;
+    gap: 18px;
+}
+
+.cartao-alerta {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--cor-alerta);
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.cartao-alerta h3 {
+    color: var(--verde-escuro);
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.prioridade {
+    display: inline-block;
+    background-color: var(--fundo-alerta);
+    color: var(--cor-alerta);
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
+.origem-alerta {
+    color: #526B65;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.explicacao-sensor p + p {
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+
+    .resumo-alertas {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .cartao-alerta {
+        padding: 20px;
+    }
+
+}
