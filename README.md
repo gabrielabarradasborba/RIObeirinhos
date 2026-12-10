@@ -1,4 +1,3 @@
-
 <p align="center">
   <img src="assets/logo.png" width="300" alt="RIObeirinhos">
 </p>
@@ -11,15 +10,24 @@
 
 ## Sobre o projeto
 
-O RIObeirinhos é um projeto acadêmico desenvolvido por estudantes de Ciência da Computação da CESAR School, com foco no monitoramento da qualidade da água do Rio Capibaribe, em Recife, Pernambuco.
+O RIObeirinhos é um projeto acadêmico desenvolvido por
+estudantes de Ciência da Computação e Design da CESAR
+School, com foco no monitoramento ambiental do Rio
+Capibaribe, em Recife, Pernambuco.
 
-A proposta integra sensores ambientais, análise de dados e participação cidadã, buscando tornar as informações sobre o rio mais acessíveis à população.
+O projeto integra sensores ambientais, tecnologia e
+participação cidadã para tornar as informações sobre
+a qualidade da água mais acessíveis à população.
+
+## Acesse o site
+
+https://gabrielabarradasborba.github.io/RIObeirinhos/
 
 ## Objetivos
 
-- Monitorar parâmetros da qualidade da água.
+- Monitorar parâmetros físicos e químicos da água.
 - Identificar possíveis alterações ambientais.
-- Facilitar o acesso da população aos dados.
+- Facilitar o acesso da população às informações.
 - Incentivar a participação cidadã.
 - Promover a conscientização ambiental.
 
@@ -28,16 +36,17 @@ A proposta integra sensores ambientais, análise de dados e participação cidad
 | Funcionalidade | Status |
 |---|---|
 | Página inicial responsiva | Implementada |
-| Monitoramento interativo | Dados simulados |
+| Monitoramento em tempo real via USB | Implementado |
+| Integração com Arduino | Implementada |
+| Classificação experimental da água | Implementada |
+| Display LCD | Implementado |
 | Mapa interativo | Implementado |
-| Alertas por prioridade | Dados simulados |
 | Registro de ocorrências | Armazenamento local |
 | Anexo de fotografias | Implementado |
 | Geolocalização | Implementada |
 | Educação ambiental | Implementada |
-| Integração com sensores | Em desenvolvimento |
+| Alertas por prioridade | Demonstrativos |
 | Mapa de calor | Planejado |
-| Análise por mediana móvel | Planejada |
 | Banco de dados compartilhado | Planejado |
 
 ## Tecnologias utilizadas
@@ -50,13 +59,14 @@ A proposta integra sensores ambientais, análise de dados e participação cidad
 - CSS Grid
 - Flexbox
 
-### Recursos e bibliotecas
+### APIs e bibliotecas
 
-- Leaflet
-- OpenStreetMap
+- Web Serial API
 - Geolocation API
 - FileReader API
 - LocalStorage
+- Leaflet
+- OpenStreetMap
 
 ### Hardware
 
@@ -65,43 +75,124 @@ A proposta integra sensores ambientais, análise de dados e participação cidad
 - Sensor de pH
 - Sensor de turbidez
 - Sensor TDS
+- Display LCD 16x2 I2C
+- Botão de acionamento
+- Bomba de água Soma SM-350
+- Protoboard
+- Mangueiras e reservatórios
 
-## Arquitetura proposta
+### Bibliotecas do Arduino
 
-A estação de monitoramento será instalada na margem do rio, utilizando uma bomba para conduzir a água até uma câmara de medição.
+- Wire
+- LiquidCrystal_I2C
+- OneWire
+- DallasTemperature
 
-Fluxo de funcionamento:
+## Arquitetura do sistema
 
-1. Coleta da água.
-2. Medição dos parâmetros pelos sensores.
-3. Processamento das informações.
-4. Análise dos dados e identificação de alterações.
-5. Disponibilização dos resultados na plataforma.
+O protótipo utiliza uma bomba para conduzir a água
+até as câmaras de medição.
 
-A proposta prevê ciclos de monitoramento de 30 minutos e análise dos dados por meio de uma mediana móvel.
+Os sensores realizam leituras dos parâmetros físicos
+e químicos. O Arduino processa os resultados,
+apresenta uma classificação experimental no LCD
+e envia os dados ao site por comunicação serial USB.
+
+```mermaid
+flowchart TD
+    A[Reservatorio de agua] --> B[Bomba]
+    B --> C[Camaras de medicao]
+    C --> D[Sensores]
+    D --> E[Arduino Uno]
+    E --> F[Display LCD]
+    E -->|JSON via USB| G[Web Serial API]
+    G --> H[Site RIObeirinhos]
+```
+
+Os sensores de pH e TDS foram posicionados em
+recipientes separados para reduzir a interferência
+elétrica observada durante os testes.
 
 ## Parâmetros monitorados
 
-| Parâmetro | Finalidade |
+| Parâmetro | Unidade | Finalidade |
+|---|---|---|
+| Temperatura | °C | Acompanhar alterações térmicas |
+| pH | Escala de pH | Avaliar acidez e alcalinidade |
+| Turbidez relativa | V | Avaliar alterações na transparência |
+| TDS | ppm | Estimar sólidos totais dissolvidos |
+
+A turbidez é apresentada pela tensão elétrica do
+sensor. Nesta versão, não é utilizada uma conversão
+validada para NTU.
+
+## Pinagem do Arduino
+
+| Componente | Pino |
 |---|---|
-| Temperatura | Acompanhar alterações térmicas |
-| pH | Avaliar a acidez ou alcalinidade |
-| Turbidez | Avaliar a presença de partículas em suspensão |
-| Condutividade | Avaliar a capacidade de condução elétrica da água |
+| Sensor de turbidez | A0 |
+| Sensor TDS | A1 |
+| Sensor de pH | A2 |
+| Sensor de temperatura | D2 |
+| Botão | D3 |
+| LCD SDA | A4 |
+| LCD SCL | A5 |
 
-## Diferenciais
+## Funcionamento do protótipo
 
-- O cidadão como sensor ambiental.
-- Informações apresentadas em linguagem acessível.
-- Integração entre hardware e software.
-- Monitoramento baseado em dados.
-- Participação e conscientização da comunidade.
+1. O usuário pressiona o botão físico.
+2. O Arduino realiza a leitura dos sensores.
+3. Os dados são processados.
+4. A classificação experimental aparece no LCD.
+5. Os resultados são enviados em formato JSON.
+6. O site atualiza os indicadores automaticamente.
+7. Após 15 segundos, o LCD retorna à tela inicial.
+
+## Comunicação entre Arduino e site
+
+A comunicação utiliza a Web Serial API,
+permitindo receber os dados diretamente pela
+conexão USB do Arduino.
+
+A comunicação serial funciona na velocidade
+de 9600 baud.
+
+Exemplo de uma medição obtida durante os testes:
+
+```json
+{
+  "medicao": 11,
+  "temperatura": 23.75,
+  "ph": 5.33,
+  "turbidez_volts": 3.465,
+  "tds": 176.88,
+  "qualidade": "Intermediaria"
+}
+```
+
+## Classificação experimental
+
+O protótipo classifica as medições em três categorias:
+
+- Boa
+- Intermediária
+- Crítica
+
+Os critérios são provisórios e destinados à
+demonstração acadêmica.
+
+Não representam uma certificação oficial da
+qualidade ou potabilidade da água.
 
 ## Estrutura do projeto
 
 ```text
 RIObeirinhos/
+├── arduino/
+│   └── riobeirinhos/
+│       └── riobeirinhos.ino
 ├── assets/
+│   ├── agua.webp
 │   └── logo.png
 ├── index.html
 ├── monitoramento.html
@@ -113,40 +204,77 @@ RIObeirinhos/
 ├── style.css
 ├── script.js
 ├── dados.js
+├── arduino.js
 └── README.md
 ```
 
-## Como executar localmente
+## Como executar
 
-1. Clone este repositório.
-2. Abra a pasta do projeto no Visual Studio Code.
+### Site
+
+1. Clone o repositório.
+2. Abra a pasta no Visual Studio Code.
 3. Utilize a extensão Live Server.
-4. Abra o arquivo index.html no navegador.
+4. Abra o site no Google Chrome ou Microsoft Edge.
 
-A conexão com a internet é necessária para carregar o mapa interativo.
+### Integração com o Arduino
+
+1. Conecte o Arduino ao computador pelo USB.
+2. Carregue o firmware do projeto, se necessário.
+3. Feche o Monitor Serial do Arduino IDE.
+4. Acesse a página de monitoramento.
+5. Clique em Conectar Arduino.
+6. Selecione a porta serial correspondente.
+7. Pressione o botão físico do protótipo.
+8. Aguarde a atualização dos indicadores.
+
+O site deve ser acessado por HTTPS ou localhost.
+
+## Diferenciais
+
+- Integração entre hardware e software.
+- Monitoramento experimental em tempo real.
+- Informações apresentadas em linguagem acessível.
+- Participação da comunidade.
+- Educação e conscientização ambiental.
+- Mapeamento de ocorrências ambientais.
 
 ## Próximas etapas
 
-- Integração com os sensores físicos.
-- Definição dos pontos de monitoramento.
-- Implementação do mapa de calor.
-- Desenvolvimento do algoritmo de detecção de alterações.
-- Implementação de um banco de dados.
-- Centralização das ocorrências registradas pela população.
-- Validação das medições e dos alertas.
+- Validação e calibração dos sensores.
+- Aprimoramento da estabilidade das medições.
+- Conversão de coordenadas em endereços.
+- Implementação de um banco de dados compartilhado.
+- Monitoramento remoto.
+- Desenvolvimento de alertas automáticos.
+- Implementação de mapa de calor.
+- Análise de alterações por mediana móvel.
+- Automação dos ciclos de coleta.
 
-## Aviso
+## Limitações
 
-O RIObeirinhos é um protótipo acadêmico em desenvolvimento.
+O RIObeirinhos é uma prova de conceito acadêmica.
 
-Os dados ambientais apresentados nesta versão são simulados e não devem ser utilizados para determinar se a água é própria para consumo ou banho.
+As medições recebidas do Arduino são reais,
+mas os sensores e critérios de classificação
+ainda estão em processo de validação.
 
-As ocorrências registradas são armazenadas localmente no navegador e não são encaminhadas aos órgãos ambientais.
+Os resultados não determinam se a água está
+própria para consumo ou banho.
+
+As medições e ocorrências são armazenadas
+localmente no navegador e não são compartilhadas
+automaticamente com outros dispositivos.
+
+As ocorrências não são encaminhadas diretamente
+aos órgãos ambientais.
 
 ## Desenvolvimento
 
-Projeto acadêmico — Ciência da Computação
+Grupo 04 — Ciência da Computação e Design
 
 CESAR School
 
 Recife, Pernambuco — 2026
+
+Tecnologia a favor do nosso rio.
