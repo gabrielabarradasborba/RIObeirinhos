@@ -1,4 +1,3 @@
-
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <OneWire.h>
@@ -19,32 +18,41 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);
 #define VREF 5.0
 #define N_AMOSTRAS 11
 
+#define CLASSIFICACAO_EXPERIMENTAL true
+#define MODO_DIAGNOSTICO true
+
 OneWire oneWire(ONE_WIRE_BUS);
 DallasTemperature sensors(&oneWire);
 
 // Calibracao do pH
-// Preencher depois da calibracao fisica
-float calibracao_ph7 = 0.0;
-float calibracao_ph4 = 0.0;
-float calibracao_ph10 = 0.0;
+const float PH_SLOPE = -6.64;
+const float PH_OFFSET = 23.60;
 
-#define UTILIZAR_PH_10 false
+// Referencias experimentais da turbidez
+const float TURBIDEZ_REFERENCIA = 3.735;
+const float TURBIDEZ_LIMITE_BOA = 3.50;
+const float TURBIDEZ_LIMITE_CRITICA = 2.00;
 
-// Resultados finais
+// Resultados das medicoes
 float temperatura = NAN;
 float ph = NAN;
 float turbidez = NAN;
 float tds = NAN;
 
-// Controle do LCD e do botao
-bool possuiMedicao = false;
-bool tela = false;
+// Controle do botao
 bool estadoAnteriorBotao = HIGH;
+bool estadoEstavelBotao = HIGH;
 
-unsigned long ultimaTrocaTela = 0;
+unsigned long ultimoDebounce = 0;
+const unsigned long tempoDebounce = 50;
 
-const unsigned long intervaloTela = 3000;
+// Controle da tela
+bool exibindoResultado = false;
 
+unsigned long inicioResultado = 0;
+const unsigned long tempoResultado = 15000;
+
+// Contador de medicoes
 unsigned long numeroMedicao = 0;
 
 // ==========================================
@@ -54,6 +62,7 @@ unsigned long numeroMedicao = 0;
 float calcularMediana(float valores[], int tamanho) {
 
   for (int i = 0; i < tamanho - 1; i++) {
+
     for (int j = i + 1; j < tamanho; j++) {
 
       if (valores[i] > valores[j]) {
@@ -74,15 +83,17 @@ float calcularMediana(float valores[], int tamanho) {
 }
 
 // ==========================================
-// 3. LEITURA ANALOGICA COM MEDIANA
+// 3. LEITURA ANALOGICA
 // ==========================================
 
 float medirTensao(int pino) {
 
   float leituras[N_AMOSTRAS];
 
-  // Descarta a primeira leitura apos trocar o pino
+  // Descarta a primeira leitura
   analogRead(pino);
+
+  delay(10);
 
   for (int i = 0; i < N_AMOSTRAS; i++) {
 
@@ -104,9 +115,11 @@ float medirTensao(int pino) {
 
 float medirTemperatura() {
 
-  float leituras[N_AMOSTRAS];
+  const int amostrasTemperatura = 3;
 
-  for (int i = 0; i < N_AMOSTRAS; i++) {
+  float leituras[amostrasTemperatura];
+
+  for (int i = 0; i < amostrasTemperatura; i++) {
 
     sensors.requestTemperatures();
 
@@ -124,7 +137,7 @@ float medirTemperatura() {
   }
 
   return calcularMediana(
-    leituras, N_AMOSTRAS
+    leituras, amostrasTemperatura
   );
 }
 
@@ -134,37 +147,12 @@ float medirTemperatura() {
 
 float medirPH() {
 
-  float referenciaPH;
-  float referenciaTensao;
-
-  if (UTILIZAR_PH_10) {
-
-    referenciaPH = 10.0;
-    referenciaTensao = calibracao_ph10;
-
-  } else {
-
-    referenciaPH = 4.0;
-    referenciaTensao = calibracao_ph4;
-  }
-
-  // Verifica se o sensor foi calibrado
-  if (calibracao_ph7 <= 0.0 ||
-      referenciaTensao <= 0.0 ||
-      abs(calibracao_ph7 -
-          referenciaTensao) < 0.0001) {
-
-    return NAN;
-  }
-
-  float m = (7.0 - referenciaPH) /
-            (calibracao_ph7 - referenciaTensao);
-
-  float b = 7.0 - m * calibracao_ph7;
-
   float tensao = medirTensao(PH_PIN);
 
-  float resultado = m * tensao + b;
+  tensao = tensao * 1024.0 / 1023.0;
+
+  float resultado =
+    PH_SLOPE * tensao + PH_OFFSET;
 
   if (resultado < 0 || resultado > 14) {
     return NAN;
@@ -181,29 +169,13 @@ float medirTurbidez() {
 
   float tensao = medirTensao(TURBIDEZ_PIN);
 
-  // Formula original do sensor
-  // Ajuste para manter a escala original de 1023
   tensao = tensao * 1024.0 / 1023.0;
 
-  float resultado;
+  // Referencia de agua limpa: 3.735 V
+  // Classificacao experimental por tensao
+  // Nao utiliza conversao para NTU
 
-  if (tensao < 2.5) {
-
-    resultado = 3000.0;
-
-  } else {
-
-    resultado = -1120.4 * sq(tensao)
-                + 5742.3 * tensao
-                - 4352.9;
-  }
-
-  // Evita apresentar turbidez negativa
-  if (resultado < 0) {
-    resultado = 0;
-  }
-
-  return resultado;
+  return tensao;
 }
 
 // ==========================================
@@ -212,7 +184,6 @@ float medirTurbidez() {
 
 float medirTDS(float temp) {
 
-  // A compensacao exige temperatura valida
   if (isnan(temp)) {
     return NAN;
   }
@@ -238,71 +209,114 @@ float medirTDS(float temp) {
 }
 
 // ==========================================
-// 8. EXIBICAO NO LCD
+// 8. CLASSIFICACAO EXPERIMENTAL
+// ==========================================
+
+const char* classificarQualidade() {
+
+  // Verifica se as medicoes sao validas
+
+  if (isnan(temperatura) ||
+      isnan(ph) ||
+      isnan(turbidez) ||
+      isnan(tds) ||
+      isinf(temperatura) ||
+      isinf(ph) ||
+      isinf(turbidez) ||
+      isinf(tds)) {
+
+    return "Dados invalidos";
+  }
+
+  if (!CLASSIFICACAO_EXPERIMENTAL) {
+    return "Nao avaliada";
+  }
+
+  // Qualidade critica
+
+  if (ph < 5.0 ||
+      ph > 10.0 ||
+      turbidez < TURBIDEZ_LIMITE_CRITICA ||
+      tds > 1000.0) {
+
+    return "Critica";
+  }
+
+  // Qualidade intermediaria
+
+  if (ph < 6.0 ||
+      ph > 9.0 ||
+      turbidez < TURBIDEZ_LIMITE_BOA ||
+      tds > 500.0) {
+
+    return "Intermediaria";
+  }
+
+  // Qualidade boa
+
+  return "Boa";
+}
+
+// ==========================================
+// 9. TELA INICIAL
+// ==========================================
+
+void mostrarTelaInicial() {
+
+  lcd.clear();
+
+  lcd.setCursor(0, 0);
+  lcd.print("RIObeirinhos");
+
+  lcd.setCursor(0, 1);
+  lcd.print("Pressione botao");
+
+  exibindoResultado = false;
+}
+
+// ==========================================
+// 10. TELA DE MEDICAO
+// ==========================================
+
+void mostrarTelaMedicao() {
+
+  lcd.clear();
+
+  lcd.setCursor(0, 0);
+  lcd.print("Medindo...");
+}
+
+// ==========================================
+// 11. TELA DE RESULTADO
 // ==========================================
 
 void mostrarResultados() {
 
   lcd.clear();
 
-  if (!tela) {
+  lcd.setCursor(0, 0);
+  lcd.print("Qualidade:");
 
-    // TELA 1: TEMPERATURA E PH
+  lcd.setCursor(0, 1);
+  lcd.print(classificarQualidade());
 
-    lcd.setCursor(0, 0);
-    lcd.print("Temp: ");
+  exibindoResultado = true;
 
-    if (isnan(temperatura)) {
-      lcd.print("ERRO");
-    } else {
-      lcd.print(temperatura, 1);
-      lcd.print(" C");
-    }
-
-    lcd.setCursor(0, 1);
-    lcd.print("pH: ");
-
-    if (isnan(ph)) {
-      lcd.print("--");
-    } else {
-      lcd.print(ph, 2);
-    }
-
-  } else {
-
-    // TELA 2: TURBIDEZ E TDS
-
-    lcd.setCursor(0, 0);
-    lcd.print("Turb: ");
-
-    if (isnan(turbidez)) {
-      lcd.print("ERRO");
-    } else {
-      lcd.print(turbidez, 0);
-      lcd.print(" NTU");
-    }
-
-    lcd.setCursor(0, 1);
-    lcd.print("TDS: ");
-
-    if (isnan(tds)) {
-      lcd.print("ERRO");
-    } else {
-      lcd.print(tds, 0);
-      lcd.print(" ppm");
-    }
-  }
+  inicioResultado = millis();
 }
 
 // ==========================================
-// 9. ENVIO DOS DADOS EM JSON
+// 12. ENVIO DOS DADOS EM JSON
 // ==========================================
 
 void imprimirValor(float valor, int casas) {
 
   if (isnan(valor) || isinf(valor)) {
+
     Serial.print("null");
+
   } else {
+
     Serial.print(valor, casas);
   }
 }
@@ -318,128 +332,163 @@ void enviarDados() {
   Serial.print(",\"ph\":");
   imprimirValor(ph, 2);
 
-  Serial.print(",\"turbidez\":");
-  imprimirValor(turbidez, 2);
+  Serial.print(",\"turbidez_volts\":");
+  imprimirValor(turbidez, 3);
 
   Serial.print(",\"tds\":");
   imprimirValor(tds, 2);
 
+  Serial.print(",\"qualidade\":\"");
+  Serial.print(classificarQualidade());
+  Serial.print("\"");
+
   Serial.println("}");
+
+  Serial.flush();
 }
 
 // ==========================================
-// 10. CICLO COMPLETO DE MEDICAO
+// 13. CICLO COMPLETO DE MEDICAO
 // ==========================================
 
 void realizarMedicao() {
 
-  lcd.clear();
-  lcd.setCursor(0, 0);
-  lcd.print("Medindo agua...");
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Iniciando medicao"));
+  }
+
+  mostrarTelaMedicao();
 
   // Temperatura
-  lcd.setCursor(0, 1);
-  lcd.print("Temperatura     ");
+
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Medindo temperatura"));
+  }
 
   temperatura = medirTemperatura();
 
   // pH
-  lcd.setCursor(0, 1);
-  lcd.print("pH              ");
+
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Medindo pH"));
+  }
 
   ph = medirPH();
 
   // Turbidez
-  lcd.setCursor(0, 1);
-  lcd.print("Turbidez        ");
+
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Medindo turbidez"));
+  }
 
   turbidez = medirTurbidez();
 
   // TDS
-  lcd.setCursor(0, 1);
-  lcd.print("TDS             ");
+
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Medindo TDS"));
+  }
 
   tds = medirTDS(temperatura);
 
   // Finalizacao
+
   numeroMedicao++;
 
   enviarDados();
 
-  possuiMedicao = true;
-  tela = false;
-
   mostrarResultados();
 
-  ultimaTrocaTela = millis();
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Medicao concluida"));
+  }
 }
 
 // ==========================================
-// 11. CONFIGURACAO INICIAL
+// 14. CONFIGURACAO INICIAL
 // ==========================================
 
 void setup() {
 
   Serial.begin(9600);
 
-  sensors.begin();
+  delay(500);
+
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("RIObeirinhos iniciado"));
+  }
 
   pinMode(BOTAO, INPUT_PULLUP);
+
   pinMode(TURBIDEZ_PIN, INPUT);
   pinMode(TDS_PIN, INPUT);
   pinMode(PH_PIN, INPUT);
 
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Iniciando DS18B20"));
+  }
+
+  sensors.begin();
+
+  sensors.setResolution(10);
+
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Iniciando LCD"));
+  }
+
+  Wire.begin();
+
   lcd.init();
+
   lcd.backlight();
-  lcd.clear();
 
-  lcd.setCursor(0, 0);
-  lcd.print("RIObeirinhos");
-
-  lcd.setCursor(0, 1);
-  lcd.print("Pressione botao");
+  mostrarTelaInicial();
 
   estadoAnteriorBotao = digitalRead(BOTAO);
+
+  estadoEstavelBotao = estadoAnteriorBotao;
+
+  if (MODO_DIAGNOSTICO) {
+    Serial.println(F("Sistema pronto"));
+  }
 }
 
 // ==========================================
-// 12. FUNCIONAMENTO PRINCIPAL
+// 15. FUNCIONAMENTO PRINCIPAL
 // ==========================================
 
 void loop() {
 
   bool estadoBotao = digitalRead(BOTAO);
 
-  // Detecta um novo clique
-  if (estadoAnteriorBotao == HIGH &&
-      estadoBotao == LOW) {
+  // Retorna a tela inicial apos 15 segundos
 
-    // Debounce: evita cliques falsos
-    delay(50);
+  if (exibindoResultado &&
+      millis() - inicioResultado >= tempoResultado) {
 
-    if (digitalRead(BOTAO) == LOW) {
+    mostrarTelaInicial();
+  }
 
-      realizarMedicao();
+  // Debounce sem travar o Arduino
 
-      // Aguarda o usuario soltar o botao
-      while (digitalRead(BOTAO) == LOW) {
-        delay(10);
+  if (estadoBotao != estadoAnteriorBotao) {
+
+    ultimoDebounce = millis();
+  }
+
+  if (millis() - ultimoDebounce >= tempoDebounce) {
+
+    if (estadoBotao != estadoEstavelBotao) {
+
+      estadoEstavelBotao = estadoBotao;
+
+      if (estadoEstavelBotao == LOW &&
+          !exibindoResultado) {
+
+        realizarMedicao();
       }
-
-      delay(50);
     }
   }
 
-  estadoAnteriorBotao = digitalRead(BOTAO);
-
-  // Alterna as telas a cada 3 segundos
-  if (possuiMedicao &&
-      millis() - ultimaTrocaTela >= intervaloTela) {
-
-    tela = !tela;
-
-    mostrarResultados();
-
-    ultimaTrocaTela = millis();
-  }
+  estadoAnteriorBotao = estadoBotao;
 }
