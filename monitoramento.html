@@ -1,145 +1,336 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Monitoramento | RIObeirinhos</title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
     <header class="cabecalho">
+
         <a href="index.html">
-            <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
+            <img src="assets/logo.png"
+                 alt="RIObeirinhos"
+                 class="logo">
         </a>
 
         <nav class="menu" aria-label="Menu principal">
+
             <a href="index.html">Início</a>
-            <a href="monitoramento.html" class="ativo">Monitoramento</a>
+
+            <a href="monitoramento.html"
+               class="ativo">Monitoramento</a>
+
             <a href="mapa.html">Mapa do rio</a>
+
             <a href="alertas.html">Alertas</a>
+
             <a href="ajudar.html">Como ajudar</a>
+
             <a href="sobre.html">Sobre nós</a>
-            <a href="denunciar.html" class="botao">Denunciar</a>
+
+            <a href="denunciar.html"
+               class="botao">Denunciar</a>
+
         </nav>
+
     </header>
 
     <main>
 
+        <!-- TITULO DA PAGINA -->
+
         <section class="pagina-titulo">
-            <span class="etiqueta">Monitoramento ambiental</span>
+
+            <span class="etiqueta">
+                Monitoramento ambiental
+            </span>
+
             <h1>Como está o nosso rio?</h1>
+
             <p>
-                Conheça as características da água do Capibaribe
-                e entenda o que cada medição significa.
+                Acompanhe as características da água
+                e entenda o significado de cada indicador
+                monitorado pelo RIObeirinhos.
             </p>
+
         </section>
+
+        <!-- MONITORAMENTO -->
 
         <section class="situacao">
 
             <p class="aviso" id="fonte-dados">
-                Dados simulados para demonstração.
-                A integração com os sensores está em desenvolvimento.
+                Aguardando dados do protótipo RIObeirinhos.
             </p>
 
-            <h2>Indicadores da qualidade da água</h2>
+            <!-- CONEXAO COM ARDUINO -->
 
-            <p>Clique em um indicador para entender seu resultado.</p>
+            <section class="painel-conexao">
 
-            <div class="indicadores">
+                <div class="conexao-informacoes">
 
-                <button class="indicador indicador-clicavel"
-                    data-sensor="temperatura">
-                    <span class="icone-sensor">🌡️</span>
-                    <h3>Temperatura</h3>
-                    <strong id="temperatura">--</strong>
-                    <p>Entenda esse resultado →</p>
-                </button>
+                    <span class="etiqueta">
+                        Estação de monitoramento
+                    </span>
 
-                <button class="indicador indicador-clicavel"
-                    data-sensor="ph">
-                    <span class="icone-sensor">💧</span>
-                    <h3>pH</h3>
-                    <strong id="ph">--</strong>
-                    <p>Entenda esse resultado →</p>
-                </button>
+                    <h2>Monitoramento em tempo real</h2>
 
-                <button class="indicador indicador-clicavel"
-                    data-sensor="turbidez">
-                    <span class="icone-sensor">🌊</span>
-                    <h3>Turbidez</h3>
-                    <strong id="turbidez">--</strong>
-                    <p>Entenda esse resultado →</p>
-                </button>
+                    <p>
+                        Conecte o protótipo ao computador
+                        para receber as medições dos sensores.
+                    </p>
 
-                <button class="indicador indicador-clicavel"
-                    data-sensor="condutividade">
-                    <span class="icone-sensor">⚡</span>
-                    <h3>Condutividade</h3>
-                    <strong id="condutividade">--</strong>
-                    <p>Entenda esse resultado →</p>
-                </button>
+                    <p id="status-arduino"
+                       class="status-conexao desconectado"
+                       role="status">
 
-            </div>
+                        Arduino desconectado.
 
-            <section class="explicacao-sensor" aria-live="polite">
+                    </p>
 
-                <h2 id="sensor-titulo">Entenda os indicadores</h2>
+                </div>
 
-                <h3>O que esse número significa?</h3>
-                <p id="sensor-significado">
-                    Selecione um dos indicadores acima.
-                </p>
+                <div class="acoes-conexao">
 
-                <h3>Por que isso importa para o rio?</h3>
-                <p id="sensor-impacto">
-                    Cada parâmetro ajuda a compreender
-                    as condições ambientais da água.
-                </p>
+                    <button type="button"
+                            id="conectar-arduino"
+                            class="botao">
 
-                <h3>O que isso significa para você?</h3>
-                <p id="sensor-orientacao">
-                    Entenda os resultados antes de tirar conclusões.
+                        Conectar Arduino
+
+                    </button>
+
+                    <button type="button"
+                            id="desconectar-arduino"
+                            class="botao-secundario"
+                            disabled>
+
+                        Desconectar
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- QUALIDADE DA AGUA -->
+
+            <section class="painel-qualidade"
+                     aria-live="polite">
+
+                <div>
+
+                    <span class="etiqueta">
+                        Resultado experimental
+                    </span>
+
+                    <h2>Qualidade da água</h2>
+
+                    <strong id="qualidade-arduino"
+                            class="qualidade aguardando">
+
+                        Aguardando medição
+
+                    </strong>
+
+                    <p id="ultima-medicao">
+                        Nenhuma medição recebida.
+                    </p>
+
+                </div>
+
+                <p class="observacao-qualidade">
+
+                    A classificação é experimental e considera
+                    os parâmetros monitorados pelo protótipo.
+
                 </p>
 
             </section>
 
-            <section class="seguranca">
-                <h2>Posso entrar na água?</h2>
+            <!-- INDICADORES -->
+
+            <h2>Indicadores da qualidade da água</h2>
+
+            <p>
+                Selecione um indicador para entender
+                o significado da medição.
+            </p>
+
+            <div class="indicadores">
+
+                <!-- TEMPERATURA -->
+
+                <button type="button"
+                        class="indicador indicador-clicavel"
+                        data-sensor="temperatura">
+
+                    <span class="sigla-sensor">01 / TEMP</span>
+
+                    <h3>Temperatura</h3>
+
+                    <strong id="temperatura">--</strong>
+
+                    <p>Entenda esse resultado</p>
+
+                </button>
+
+                <!-- PH -->
+
+                <button type="button"
+                        class="indicador indicador-clicavel"
+                        data-sensor="ph">
+
+                    <span class="sigla-sensor">02 / PH</span>
+
+                    <h3>pH</h3>
+
+                    <strong id="ph">--</strong>
+
+                    <p>Entenda esse resultado</p>
+
+                </button>
+
+                <!-- TURBIDEZ -->
+
+                <button type="button"
+                        class="indicador indicador-clicavel"
+                        data-sensor="turbidez">
+
+                    <span class="sigla-sensor">03 / TURB</span>
+
+                    <h3>Turbidez relativa</h3>
+
+                    <strong id="turbidez">--</strong>
+
+                    <p>Entenda esse resultado</p>
+
+                </button>
+
+                <!-- TDS -->
+
+                <button type="button"
+                        class="indicador indicador-clicavel"
+                        data-sensor="tds">
+
+                    <span class="sigla-sensor">04 / TDS</span>
+
+                    <h3>Sólidos dissolvidos</h3>
+
+                    <strong id="tds">--</strong>
+
+                    <p>Entenda esse resultado</p>
+
+                </button>
+
+            </div>
+
+            <!-- EXPLICACAO DOS SENSORES -->
+
+            <section class="explicacao-sensor"
+                     aria-live="polite">
+
+                <h2 id="sensor-titulo">
+                    Entenda os indicadores
+                </h2>
+
+                <h3>O que esse número significa?</h3>
+
+                <p id="sensor-significado">
+
+                    Selecione um dos indicadores acima
+                    para conhecer seu significado.
+
+                </p>
+
+                <h3>Por que isso importa para o rio?</h3>
+
+                <p id="sensor-impacto">
+
+                    Cada parâmetro ajuda a compreender
+                    as condições ambientais da água.
+
+                </p>
+
+                <h3>Como interpretar o resultado?</h3>
+
+                <p id="sensor-orientacao">
+
+                    Os resultados devem ser analisados
+                    em conjunto e considerando as limitações
+                    dos sensores.
+
+                </p>
+
+            </section>
+
+            <!-- NOTA TECNICA -->
+
+            <section class="nota-monitoramento">
+
+                <span class="etiqueta">
+                    Sobre as medições
+                </span>
+
+                <h2>Ciência, tecnologia e informação</h2>
 
                 <p>
-                    Os sensores do RIObeirinhos não são suficientes
-                    para determinar se a água está própria para banho
-                    ou consumo.
+
+                    O RIObeirinhos utiliza sensores conectados
+                    a um Arduino para acompanhar características
+                    físicas e químicas da água.
+
                 </p>
 
                 <p>
-                    Mesmo quando os indicadores parecem normais,
-                    a água pode conter bactérias, vírus, parasitas
-                    e outras substâncias prejudiciais à saúde.
+
+                    Nesta etapa, o sistema funciona como uma
+                    prova de conceito acadêmica. Os sensores
+                    estão em processo de validação e os resultados
+                    não constituem uma certificação de potabilidade.
+
                 </p>
 
-                <p>
-                    Consulte as avaliações oficiais dos órgãos
-                    ambientais antes de entrar na água.
-                </p>
             </section>
 
         </section>
 
     </main>
 
+    <!-- RODAPE -->
+
     <footer class="rodape">
-        <img src="assets/logo.png" alt="RIObeirinhos">
+
+        <img src="assets/logo.png"
+             alt="RIObeirinhos">
+
         <p>Tecnologia a favor do nosso rio.</p>
+
         <p>Projeto acadêmico — CESAR School</p>
+
         <p>&copy; 2026 RIObeirinhos</p>
+
     </footer>
 
+    <!-- JAVASCRIPT -->
+
     <script src="dados.js"></script>
+
     <script src="script.js"></script>
 
+    <script src="arduino.js"></script>
+
 </body>
+
 </html>

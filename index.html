@@ -1,41 +1,60 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Monitoramento ambiental e participação cidadã para a preservação do Rio Capibaribe.">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Monitoramento ambiental e participação cidadã para a preservação do Rio Capibaribe.">
 
     <title>RIObeirinhos | Cuidando do Capibaribe</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
+    <!-- CABECALHO -->
+
     <header class="cabecalho">
 
         <a href="index.html">
-            <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
+
+            <img src="assets/logo.png"
+                 alt="RIObeirinhos"
+                 class="logo">
+
         </a>
 
         <nav class="menu" aria-label="Menu principal">
+
             <a href="index.html" class="ativo">Início</a>
+
             <a href="monitoramento.html">Monitoramento</a>
+
             <a href="mapa.html">Mapa do rio</a>
+
             <a href="alertas.html">Alertas</a>
+
             <a href="ajudar.html">Como ajudar</a>
+
             <a href="sobre.html">Sobre nós</a>
-            <a href="denunciar.html" class="botao">Denunciar</a>
+
+            <a href="denunciar.html"
+               class="botao">Denunciar</a>
+
         </nav>
 
     </header>
 
     <main>
 
-        <!-- APRESENTAÇÃO PRINCIPAL -->
+        <!-- APRESENTACAO PRINCIPAL -->
 
         <section class="hero">
 
@@ -45,27 +64,36 @@
                     Recife · Rio Capibaribe · 2026
                 </span>
 
-                <img
-                    class="hero-marca"
-                    src="assets/logo.png"
-                    alt="RIObeirinhos">
+                <img class="hero-marca"
+                     src="assets/logo.png"
+                     alt="RIObeirinhos">
 
-                <h1>O que o rio nos mostra que a gente não vê?</h1>
+                <h1>
+                    O que o rio nos mostra que a gente não vê?
+                </h1>
 
                 <p>
+
                     Somos estudantes da CESAR School investigando
                     a qualidade da água do Capibaribe, com sensores
                     e a participação de quem vive perto do rio.
+
                 </p>
 
                 <div class="hero-botoes">
 
-                    <a href="monitoramento.html" class="botao">
+                    <a href="monitoramento.html"
+                       class="botao">
+
                         Acompanhar o rio
+
                     </a>
 
-                    <a href="denunciar.html" class="botao-secundario">
+                    <a href="denunciar.html"
+                       class="botao-secundario">
+
                         Reportar poluição
+
                     </a>
 
                 </div>
@@ -74,31 +102,82 @@
 
         </section>
 
-        <!-- INDICADORES DA ÁGUA -->
+        <!-- INDICADORES DA AGUA -->
 
         <section class="situacao">
 
-            <span class="etiqueta">O rio em números</span>
+            <span class="etiqueta">
+                O rio em números
+            </span>
 
             <h2>O que estamos medindo?</h2>
 
             <p>
-                Conheça os indicadores utilizados para acompanhar
-                a qualidade da água do Capibaribe.
+
+                Conheça os indicadores utilizados pelo nosso
+                protótipo para acompanhar as características
+                físicas e químicas da água.
+
             </p>
 
-            <p class="aviso">
-                Dados demonstrativos. A integração com os sensores
-                está em desenvolvimento.
+            <p class="aviso" id="fonte-dados">
+
+                Aguardando a primeira medição
+                do protótipo RIObeirinhos.
+
             </p>
+
+            <!-- CLASSIFICACAO -->
+
+            <section class="painel-qualidade"
+                     aria-live="polite">
+
+                <div>
+
+                    <span class="etiqueta">
+                        Último resultado
+                    </span>
+
+                    <h2>Qualidade experimental da água</h2>
+
+                    <strong id="qualidade-arduino"
+                            class="qualidade aguardando">
+
+                        Aguardando medição
+
+                    </strong>
+
+                    <p id="ultima-medicao">
+
+                        Nenhuma medição recebida.
+
+                    </p>
+
+                </div>
+
+                <p class="observacao-qualidade">
+
+                    Classificação experimental baseada nos
+                    parâmetros monitorados pelo protótipo.
+                    Não certifica a potabilidade da água.
+
+                </p>
+
+            </section>
+
+            <!-- INDICADORES DOS SENSORES -->
 
             <div class="indicadores">
 
                 <article class="indicador">
 
+                    <span class="sigla-sensor">
+                        01 / TEMP
+                    </span>
+
                     <h3>Temperatura</h3>
 
-                    <strong id="temperatura">27,4 °C</strong>
+                    <strong id="temperatura">--</strong>
 
                     <p>Temperatura da água</p>
 
@@ -106,9 +185,13 @@
 
                 <article class="indicador">
 
+                    <span class="sigla-sensor">
+                        02 / PH
+                    </span>
+
                     <h3>pH</h3>
 
-                    <strong id="ph">7,2</strong>
+                    <strong id="ph">--</strong>
 
                     <p>Acidez ou alcalinidade</p>
 
@@ -116,43 +199,63 @@
 
                 <article class="indicador">
 
-                    <h3>Turbidez</h3>
+                    <span class="sigla-sensor">
+                        03 / TURB
+                    </span>
 
-                    <strong id="turbidez">42 NTU</strong>
+                    <h3>Turbidez relativa</h3>
 
-                    <p>Partículas em suspensão</p>
+                    <strong id="turbidez">--</strong>
+
+                    <p>Transparência da água</p>
 
                 </article>
 
                 <article class="indicador">
 
-                    <h3>Condutividade</h3>
+                    <span class="sigla-sensor">
+                        04 / TDS
+                    </span>
 
-                    <strong id="condutividade">380 µS/cm</strong>
+                    <h3>Sólidos dissolvidos</h3>
 
-                    <p>Substâncias iônicas dissolvidas</p>
+                    <strong id="tds">--</strong>
+
+                    <p>Concentração estimada em ppm</p>
 
                 </article>
 
             </div>
 
             <a href="monitoramento.html" class="botao">
-                Entenda esses resultados
+
+                Acessar monitoramento
+
             </a>
 
         </section>
 
-        <!-- PARTICIPAÇÃO CIDADÃ -->
+        <!-- PARTICIPACAO CIDADA -->
 
         <section class="participacao">
 
-            <span class="etiqueta">Ciência e comunidade</span>
+            <span class="etiqueta">
 
-            <h2>Quem vive perto do rio também observa.</h2>
+                Ciência e comunidade
+
+            </span>
+
+            <h2>
+
+                Quem vive perto do rio também observa.
+
+            </h2>
 
             <p>
+
                 Viu lixo, espuma ou uma mudança na cor da água?
                 Registre o local e o que encontrou.
+
             </p>
 
             <div class="pilares">
@@ -162,12 +265,16 @@
                     <h3>Monitorar</h3>
 
                     <p>
-                        Acompanhe as condições da água
+
+                        Acompanhe as medições do protótipo
                         e entenda os parâmetros monitorados.
+
                     </p>
 
                     <a href="monitoramento.html">
+
                         Saiba mais
+
                     </a>
 
                 </article>
@@ -177,12 +284,16 @@
                     <h3>Reportar</h3>
 
                     <p>
+
                         Registre ocorrências de poluição,
                         informe a localização e envie fotografias.
+
                     </p>
 
                     <a href="denunciar.html">
+
                         Reportar ocorrência
+
                     </a>
 
                 </article>
@@ -192,12 +303,17 @@
                     <h3>Ajudar</h3>
 
                     <p>
+
                         Conheça as iniciativas ambientais
-                        e descubra maneiras de contribuir.
+                        e descubra maneiras de contribuir
+                        para a preservação do Capibaribe.
+
                     </p>
 
                     <a href="ajudar.html">
+
                         Como ajudar
+
                     </a>
 
                 </article>
@@ -208,23 +324,39 @@
 
     </main>
 
-    <!-- RODAPÉ -->
+    <!-- RODAPE -->
 
     <footer class="rodape">
 
-        <img src="assets/logo.png" alt="RIObeirinhos">
+        <img src="assets/logo.png"
+             alt="RIObeirinhos">
 
-        <p>O que o rio nos mostra que a gente não vê?</p>
+        <p>
 
-        <p>Grupo 04 · Ciência da Computação e Design</p>
+            O que o rio nos mostra que a gente não vê?
 
-        <p>CESAR School · Recife, Pernambuco</p>
+        </p>
+
+        <p>
+
+            Grupo 04 · Ciência da Computação e Design
+
+        </p>
+
+        <p>
+
+            CESAR School · Recife, Pernambuco
+
+        </p>
 
         <p>&copy; 2026 RIObeirinhos</p>
 
     </footer>
 
+    <!-- JAVASCRIPT -->
+
     <script src="dados.js"></script>
+
     <script src="script.js"></script>
 
 </body>

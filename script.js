@@ -1158,3 +1158,428 @@ document.addEventListener(
     "DOMContentLoaded",
     iniciarDenuncias
 );
+// ==========================================
+// MONITORAMENTO REAL - RIOBEIRINHOS
+// ==========================================
+
+// Desativa o carregamento antigo das medicoes
+
+document.removeEventListener(
+    "DOMContentLoaded",
+    carregarMedicoes
+);
+
+let medicaoAtual = null;
+let indicadorSelecionado = null;
+
+// ==========================================
+// 1. FORMATACAO
+// ==========================================
+
+function formatarMedicao(valor, casas = 2, unidade = "") {
+
+    if (!Number.isFinite(valor)) {
+        return "--";
+    }
+
+    return valor.toLocaleString("pt-BR", {
+
+        minimumFractionDigits: casas,
+
+        maximumFractionDigits: casas
+
+    }) + unidade;
+}
+
+// ==========================================
+// 2. ATUALIZAR INDICADORES
+// ==========================================
+
+function atualizarMedicoes(dados) {
+
+    if (!dados) return;
+
+    medicaoAtual = dados;
+
+    const valores = {
+
+        temperatura: formatarMedicao(
+            dados.temperatura, 2, " °C"
+        ),
+
+        ph: formatarMedicao(
+            dados.ph, 2
+        ),
+
+        turbidez: formatarMedicao(
+            dados.turbidez_volts, 3, " V"
+        ),
+
+        tds: formatarMedicao(
+            dados.tds, 2, " ppm"
+        )
+
+    };
+
+    for (const sensor in valores) {
+
+        const elemento =
+            document.getElementById(sensor);
+
+        if (elemento) {
+
+            elemento.textContent = valores[sensor];
+        }
+    }
+
+    atualizarQualidade(dados);
+
+    const fonte =
+        document.getElementById("fonte-dados");
+
+    const ultimaMedicao =
+        document.getElementById("ultima-medicao");
+
+    if (dados.origem === "Arduino") {
+
+        if (fonte) {
+
+            fonte.textContent =
+                "Medição experimental recebida do protótipo RIObeirinhos. " +
+                "Os dados ficam armazenados neste navegador.";
+        }
+
+        if (ultimaMedicao && dados.data) {
+
+            const data = new Date(dados.data);
+
+            ultimaMedicao.textContent =
+                "Medição " + dados.medicao +
+                " — " +
+                data.toLocaleString("pt-BR");
+        }
+
+    } else {
+
+        if (fonte) {
+
+            fonte.textContent =
+                "Aguardando dados do protótipo RIObeirinhos.";
+        }
+
+        if (ultimaMedicao) {
+
+            ultimaMedicao.textContent =
+                "Nenhuma medição recebida.";
+        }
+    }
+
+    if (indicadorSelecionado) {
+
+        explicarIndicador(indicadorSelecionado);
+    }
+}
+
+// ==========================================
+// 3. CLASSIFICACAO DA QUALIDADE
+// ==========================================
+
+function atualizarQualidade(dados) {
+
+    const elemento =
+        document.getElementById("qualidade-arduino");
+
+    if (!elemento) return;
+
+    elemento.className = "qualidade";
+
+    const valoresValidos = [
+
+        dados.temperatura,
+        dados.ph,
+        dados.turbidez_volts,
+        dados.tds
+
+    ].every(Number.isFinite);
+
+    if (!valoresValidos) {
+
+        elemento.textContent = dados.origem === "Arduino"
+            ? "Dados indisponíveis"
+            : "Aguardando medição";
+
+        elemento.classList.add("aguardando");
+
+        return;
+    }
+
+    switch (dados.qualidade) {
+
+        case "Boa":
+
+            elemento.textContent = "Boa";
+
+            elemento.classList.add("boa");
+
+            elemento.style.color = "#267346";
+
+            break;
+
+        case "Intermediaria":
+
+            elemento.textContent = "Intermediária";
+
+            elemento.classList.add("intermediaria");
+
+            elemento.style.color = "#a87816";
+
+            break;
+
+        case "Critica":
+
+            elemento.textContent = "Crítica";
+
+            elemento.classList.add("critica");
+
+            elemento.style.color = "#b83b3b";
+
+            break;
+
+        default:
+
+            elemento.textContent = "Não avaliada";
+
+            elemento.classList.add("aguardando");
+
+            elemento.style.color = "";
+
+            break;
+    }
+}
+
+// ==========================================
+// 4. EXPLICACAO DOS INDICADORES
+// ==========================================
+
+function explicarIndicador(sensor) {
+
+    indicadorSelecionado = sensor;
+
+    const dados = medicaoAtual || {};
+
+    const explicacoes = {
+
+        temperatura: {
+
+            titulo: "Temperatura da água",
+
+            significado:
+
+                "Temperatura registrada: " +
+
+                formatarMedicao(
+                    dados.temperatura, 2, " °C"
+                ) +
+
+                ".",
+
+            impacto:
+
+                "A temperatura influencia o metabolismo " +
+                "dos organismos aquáticos e a quantidade " +
+                "de oxigênio dissolvido na água.",
+
+            orientacao:
+
+                "O resultado deve ser analisado considerando " +
+                "as condições ambientais e as características do rio."
+        },
+
+        ph: {
+
+            titulo: "pH — Acidez da água",
+
+            significado:
+
+                "pH registrado: " +
+
+                formatarMedicao(dados.ph, 2) +
+
+                ". O pH indica o grau de acidez ou " +
+                "alcalinidade da água.",
+
+            impacto:
+
+                "Alterações significativas no pH podem " +
+                "prejudicar peixes, plantas e outros " +
+                "organismos aquáticos.",
+
+            orientacao:
+
+                "O sensor está em validação experimental. " +
+                "O pH não deve ser utilizado isoladamente " +
+                "para determinar a qualidade da água."
+        },
+
+        turbidez: {
+
+            titulo: "Turbidez relativa",
+
+            significado:
+
+                "Tensão registrada pelo sensor: " +
+
+                formatarMedicao(
+                    dados.turbidez_volts, 3, " V"
+                ) +
+
+                ". O sensor utiliza luz para identificar " +
+                "alterações na transparência da água.",
+
+            impacto:
+
+                "Sedimentos e partículas em suspensão " +
+                "podem reduzir a passagem da luz e " +
+                "afetar o equilíbrio do ambiente aquático.",
+
+            orientacao:
+
+                "Nesta versão, a turbidez é avaliada " +
+                "experimentalmente pela tensão elétrica " +
+                "do sensor, sem conversão validada para NTU."
+        },
+
+        tds: {
+
+            titulo: "Sólidos totais dissolvidos — TDS",
+
+            significado:
+
+                "Concentração estimada: " +
+
+                formatarMedicao(
+                    dados.tds, 2, " ppm"
+                ) +
+
+                ". O TDS representa uma estimativa da " +
+                "quantidade de substâncias dissolvidas na água.",
+
+            impacto:
+
+                "Variações no TDS podem estar relacionadas " +
+                "à presença de minerais, sais e alterações " +
+                "na composição da água.",
+
+            orientacao:
+
+                "O TDS não identifica individualmente " +
+                "as substâncias presentes nem certifica " +
+                "a qualidade da água."
+        }
+
+    };
+
+    const info = explicacoes[sensor];
+
+    if (!info) return;
+
+    const elementos = {
+
+        "sensor-titulo": info.titulo,
+
+        "sensor-significado": info.significado,
+
+        "sensor-impacto": info.impacto,
+
+        "sensor-orientacao": info.orientacao
+
+    };
+
+    for (const id in elementos) {
+
+        const elemento = document.getElementById(id);
+
+        if (elemento) {
+
+            elemento.textContent = elementos[id];
+        }
+    }
+}
+
+// ==========================================
+// 5. INTERACAO COM OS INDICADORES
+// ==========================================
+
+function iniciarIndicadoresReais() {
+
+    const botoes = document.querySelectorAll(
+        ".indicador-clicavel"
+    );
+
+    botoes.forEach(botao => {
+
+        botao.setAttribute("aria-pressed", "false");
+
+        botao.addEventListener("click", () => {
+
+            botoes.forEach(item => {
+
+                item.classList.remove("selecionado");
+
+                item.setAttribute(
+                    "aria-pressed", "false"
+                );
+            });
+
+            botao.classList.add("selecionado");
+
+            botao.setAttribute("aria-pressed", "true");
+
+            explicarIndicador(
+                botao.dataset.sensor
+            );
+        });
+    });
+}
+
+// ==========================================
+// 6. CARREGAMENTO DAS MEDICOES REAIS
+// ==========================================
+
+async function carregarMedicoesReais() {
+
+    const dados = await obterMedicoes();
+
+    atualizarMedicoes(dados);
+
+    iniciarIndicadoresReais();
+}
+
+// ==========================================
+// 7. SINCRONIZACAO ENTRE ABAS
+// ==========================================
+
+window.addEventListener("storage", async evento => {
+
+    if (
+        evento.key === "riobeirinhos_ultima_medicao"
+        || evento.key === null
+    ) {
+
+        const dados = await obterMedicoes();
+
+        atualizarMedicoes(dados);
+    }
+});
+
+// ==========================================
+// 8. INICIALIZACAO
+// ==========================================
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    carregarMedicoesReais
+
+);

@@ -1242,3 +1242,267 @@ h3 {
         margin: 12px 0;
     }
 }
+
+/* ==========================================
+   MONITORAMENTO EM TEMPO REAL
+   ========================================== */
+
+.painel-conexao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 32px;
+    margin: 28px 0;
+    background: #f3f7f6;
+    border: 1px solid #d5e3df;
+    border-radius: 16px;
+}
+
+.conexao-informacoes {
+    flex: 1;
+}
+
+.conexao-informacoes h2 {
+    color: #174e47;
+    margin: 12px 0;
+    font-size: 1.7rem;
+}
+
+.conexao-informacoes p {
+    color: #536963;
+    line-height: 1.7;
+}
+
+.acoes-conexao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 190px;
+}
+
+.acoes-conexao button {
+    font: inherit;
+    cursor: pointer;
+    padding: 13px 22px;
+    text-align: center;
+}
+
+.acoes-conexao button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* STATUS DO ARDUINO */
+
+.status-conexao {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+.status-conexao::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #899692;
+    flex-shrink: 0;
+}
+
+.status-conexao.conectado {
+    color: #267346;
+}
+
+.status-conexao.conectado::before {
+    background: #267346;
+}
+
+.status-conexao.desconectado {
+    color: #687975;
+}
+
+/* ==========================================
+   CLASSIFICACAO DA QUALIDADE DA AGUA
+   ========================================== */
+
+.painel-qualidade {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 32px;
+    margin: 28px 0;
+    background: #ffffff;
+    border: 1px solid #d5e3df;
+    border-left: 4px solid #287d75;
+    border-radius: 12px;
+}
+
+.painel-qualidade h2 {
+    font-size: 1.35rem;
+    color: #174e47;
+    margin: 12px 0;
+}
+
+.qualidade {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 8px 0 12px;
+    border-radius: 8px;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.qualidade.boa {
+    background: #e5f2e9;
+    color: #267346;
+}
+
+.qualidade.intermediaria {
+    background: #faf0d5;
+    color: #a87816;
+}
+
+.qualidade.critica {
+    background: #f9e5e5;
+    color: #b83b3b;
+}
+
+.qualidade.aguardando {
+    background: #edf1ef;
+    color: #687975;
+}
+
+.observacao-qualidade {
+    max-width: 320px;
+    color: #647771;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+#ultima-medicao {
+    color: #647771;
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+/* ==========================================
+   IDENTIFICACAO DOS SENSORES
+   ========================================== */
+
+.sigla-sensor {
+    display: inline-block;
+    color: #287d75;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+.indicador strong {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.indicador-clicavel.selecionado {
+    border-color: #287d75;
+    background: #eff7f5;
+}
+
+.indicador-clicavel:focus-visible,
+.acoes-conexao button:focus-visible {
+    outline: 2px solid #287d75;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   NOTA TECNICA
+   ========================================== */
+
+.nota-monitoramento {
+    padding: 28px;
+    margin-top: 32px;
+    background: #eff5f3;
+    border-radius: 12px;
+    border: 1px solid #d5e3df;
+}
+
+.nota-monitoramento h2 {
+    color: #174e47;
+    margin: 12px 0;
+}
+
+.nota-monitoramento p {
+    color: #536963;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+/* ==========================================
+   LEGENDA DO MAPA SEM EMOJIS
+   ========================================== */
+
+.ponto-legenda {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.ponto-legenda.estacao {
+    background: #4385ae;
+}
+
+.ponto-legenda.baixa {
+    background: #267346;
+}
+
+.ponto-legenda.media {
+    background: #d5ac35;
+}
+
+.ponto-legenda.alta {
+    background: #b83b3b;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .painel-conexao,
+    .painel-qualidade {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 24px;
+    }
+
+    .acoes-conexao {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .acoes-conexao button {
+        width: 100%;
+    }
+
+    .observacao-qualidade {
+        max-width: 100%;
+    }
+
+    .nota-monitoramento {
+        padding: 22px;
+    }
+
+}

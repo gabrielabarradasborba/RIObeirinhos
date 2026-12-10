@@ -1,97 +1,223 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Mapa do rio | RIObeirinhos</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 </head>
 
 <body>
 
+    <!-- CABECALHO -->
+
     <header class="cabecalho">
+
         <a href="index.html">
-            <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
+
+            <img src="assets/logo.png"
+                 alt="RIObeirinhos"
+                 class="logo">
+
         </a>
 
         <nav class="menu" aria-label="Menu principal">
+
             <a href="index.html">Início</a>
+
             <a href="monitoramento.html">Monitoramento</a>
-            <a href="mapa.html" class="ativo">Mapa do rio</a>
+
+            <a href="mapa.html"
+               class="ativo">Mapa do rio</a>
+
             <a href="alertas.html">Alertas</a>
+
             <a href="ajudar.html">Como ajudar</a>
+
             <a href="sobre.html">Sobre nós</a>
-            <a href="denunciar.html" class="botao">Denunciar</a>
+
+            <a href="denunciar.html"
+               class="botao">Denunciar</a>
+
         </nav>
+
     </header>
 
     <main>
 
+        <!-- TITULO DA PAGINA -->
+
         <section class="pagina-titulo">
-            <span class="etiqueta">Monitoramento geográfico</span>
+
+            <span class="etiqueta">
+                Monitoramento geográfico
+            </span>
+
             <h1>Explore o nosso rio</h1>
+
             <p>
+
                 Acompanhe os pontos de monitoramento
                 e as ocorrências ambientais ao longo
                 do Rio Capibaribe.
+
             </p>
+
         </section>
+
+        <!-- MAPA INTERATIVO -->
 
         <section class="situacao">
 
             <h2>Mapa interativo</h2>
 
             <p>
-                Clique nos marcadores para conhecer
-                as informações de cada ponto.
+
+                Explore o território e clique nos marcadores
+                para conhecer as informações de cada ponto.
+
             </p>
 
             <p class="aviso">
-                Localizações e ocorrências demonstrativas.
-                Não representam alertas ambientais reais.
+
+                Os relatos registrados neste navegador
+                ainda não foram verificados.
+                Os níveis de prioridade representam
+                categorias previstas pelo projeto.
+
             </p>
 
+            <!-- LEGENDA SEM EMOJIS -->
+
             <div class="legenda-mapa">
-                <span>🔵 Estação de monitoramento</span>
-                <span>🟢 Prioridade baixa</span>
-                <span>🟡 Prioridade média</span>
-                <span>🔴 Prioridade alta</span>
+
+                <span>
+
+                    <i class="ponto-legenda estacao"
+                       aria-hidden="true"></i>
+
+                    Estação de monitoramento
+
+                </span>
+
+                <span>
+
+                    <i class="ponto-legenda baixa"
+                       aria-hidden="true"></i>
+
+                    Prioridade baixa
+
+                </span>
+
+                <span>
+
+                    <i class="ponto-legenda media"
+                       aria-hidden="true"></i>
+
+                    Prioridade média
+
+                </span>
+
+                <span>
+
+                    <i class="ponto-legenda alta"
+                       aria-hidden="true"></i>
+
+                    Prioridade alta
+
+                </span>
+
+                <span>
+
+                    <i class="ponto-legenda"
+                       style="background: #287d75;"
+                       aria-hidden="true"></i>
+
+                    Relato da comunidade
+
+                </span>
+
             </div>
 
-            <div id="mapa" aria-label="Mapa do Rio Capibaribe"></div>
+            <!-- MAPA -->
+
+            <div id="mapa"
+                 aria-label="Mapa interativo do Rio Capibaribe">
+            </div>
+
+            <!-- PARTICIPACAO CIDADA -->
 
             <section class="explicacao-sensor">
-                <h2>Encontrou algum problema no rio?</h2>
+
+                <span class="etiqueta">
+                    Participação cidadã
+                </span>
+
+                <h2>
+                    Encontrou algum problema no rio?
+                </h2>
+
                 <p>
+
                     Ajude a identificar pontos de descarte
                     irregular de resíduos, alterações na água
                     e outras ocorrências ambientais.
+
                 </p>
 
-                <a href="denunciar.html" class="botao">
+                <p>
+
+                    Informe a localização, descreva o que
+                    encontrou e, se possível, envie uma fotografia.
+
+                </p>
+
+                <a href="denunciar.html"
+                   class="botao">
+
                     Registrar ocorrência
+
                 </a>
+
             </section>
 
         </section>
 
     </main>
 
+    <!-- RODAPE -->
+
     <footer class="rodape">
-        <img src="assets/logo.png" alt="RIObeirinhos">
+
+        <img src="assets/logo.png"
+             alt="RIObeirinhos">
+
         <p>Tecnologia a favor do nosso rio.</p>
+
         <p>Projeto acadêmico — CESAR School</p>
+
         <p>&copy; 2026 RIObeirinhos</p>
+
     </footer>
 
+    <!-- JAVASCRIPT -->
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
     <script src="dados.js"></script>
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
