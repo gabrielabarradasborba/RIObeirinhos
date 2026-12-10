@@ -1,17 +1,22 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Monitoramento ambiental e participação cidadã para a preservação do Rio Capibaribe.">
+
     <title>RIObeirinhos | Cuidando do Capibaribe</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <header class="cabecalho">
+
         <a href="index.html">
             <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
         </a>
@@ -25,25 +30,36 @@
             <a href="sobre.html">Sobre nós</a>
             <a href="denunciar.html" class="botao">Denunciar</a>
         </nav>
+
     </header>
 
     <main>
 
+        <!-- APRESENTAÇÃO PRINCIPAL -->
+
         <section class="hero">
+
             <div class="hero-conteudo">
+
                 <span class="etiqueta">
-                    Tecnologia e participação cidadã
+                    Recife · Rio Capibaribe · 2026
                 </span>
 
-                <h1>Um rio mais saudável começa com todos nós.</h1>
+                <img
+                    class="hero-marca"
+                    src="assets/logo.png"
+                    alt="RIObeirinhos">
+
+                <h1>O que o rio nos mostra que a gente não vê?</h1>
 
                 <p>
-                    Acompanhe a qualidade da água do Rio Capibaribe,
-                    entenda as mudanças no nosso rio e faça parte
-                    da sua preservação.
+                    Somos estudantes da CESAR School investigando
+                    a qualidade da água do Capibaribe, com sensores
+                    e a participação de quem vive perto do rio.
                 </p>
 
                 <div class="hero-botoes">
+
                     <a href="monitoramento.html" class="botao">
                         Acompanhar o rio
                     </a>
@@ -51,12 +67,20 @@
                     <a href="denunciar.html" class="botao-secundario">
                         Reportar poluição
                     </a>
+
                 </div>
+
             </div>
+
         </section>
 
+        <!-- INDICADORES DA ÁGUA -->
+
         <section class="situacao">
-            <h2>Como está o nosso rio?</h2>
+
+            <span class="etiqueta">O rio em números</span>
+
+            <h2>O que estamos medindo?</h2>
 
             <p>
                 Conheça os indicadores utilizados para acompanhar
@@ -71,27 +95,43 @@
             <div class="indicadores">
 
                 <article class="indicador">
+
                     <h3>Temperatura</h3>
+
                     <strong id="temperatura">27,4 °C</strong>
+
                     <p>Temperatura da água</p>
+
                 </article>
 
                 <article class="indicador">
+
                     <h3>pH</h3>
+
                     <strong id="ph">7,2</strong>
+
                     <p>Acidez ou alcalinidade</p>
+
                 </article>
 
                 <article class="indicador">
+
                     <h3>Turbidez</h3>
+
                     <strong id="turbidez">42 NTU</strong>
+
                     <p>Partículas em suspensão</p>
+
                 </article>
 
                 <article class="indicador">
+
                     <h3>Condutividade</h3>
+
                     <strong id="condutividade">380 µS/cm</strong>
+
                     <p>Substâncias iônicas dissolvidas</p>
+
                 </article>
 
             </div>
@@ -99,48 +139,94 @@
             <a href="monitoramento.html" class="botao">
                 Entenda esses resultados
             </a>
+
         </section>
 
+        <!-- PARTICIPAÇÃO CIDADÃ -->
+
         <section class="participacao">
-            <h2>Você também pode fazer a diferença.</h2>
+
+            <span class="etiqueta">Ciência e comunidade</span>
+
+            <h2>Quem vive perto do rio também observa.</h2>
+
+            <p>
+                Viu lixo, espuma ou uma mudança na cor da água?
+                Registre o local e o que encontrou.
+            </p>
 
             <div class="pilares">
 
                 <article>
+
                     <h3>Monitorar</h3>
-                    <p>Acompanhe as condições da água do rio.</p>
-                    <a href="monitoramento.html">Saiba mais</a>
+
+                    <p>
+                        Acompanhe as condições da água
+                        e entenda os parâmetros monitorados.
+                    </p>
+
+                    <a href="monitoramento.html">
+                        Saiba mais
+                    </a>
+
                 </article>
 
                 <article>
+
                     <h3>Reportar</h3>
-                    <p>Registre ocorrências de poluição e envie fotografias.</p>
-                    <a href="denunciar.html">Reportar ocorrência</a>
+
+                    <p>
+                        Registre ocorrências de poluição,
+                        informe a localização e envie fotografias.
+                    </p>
+
+                    <a href="denunciar.html">
+                        Reportar ocorrência
+                    </a>
+
                 </article>
 
                 <article>
+
                     <h3>Ajudar</h3>
-                    <p>Conheça iniciativas ambientais e maneiras de contribuir.</p>
-                    <a href="ajudar.html">Como ajudar</a>
+
+                    <p>
+                        Conheça as iniciativas ambientais
+                        e descubra maneiras de contribuir.
+                    </p>
+
+                    <a href="ajudar.html">
+                        Como ajudar
+                    </a>
+
                 </article>
 
             </div>
+
         </section>
 
     </main>
 
+    <!-- RODAPÉ -->
+
     <footer class="rodape">
+
         <img src="assets/logo.png" alt="RIObeirinhos">
 
-        <p>Tecnologia a favor do nosso rio.</p>
+        <p>O que o rio nos mostra que a gente não vê?</p>
 
-        <p>Projeto acadêmico — CESAR School</p>
+        <p>Grupo 04 · Ciência da Computação e Design</p>
+
+        <p>CESAR School · Recife, Pernambuco</p>
 
         <p>&copy; 2026 RIObeirinhos</p>
+
     </footer>
 
     <script src="dados.js"></script>
     <script src="script.js"></script>
 
 </body>
+
 </html>

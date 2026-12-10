@@ -1,21 +1,31 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Denunciar | RIObeirinhos</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body>
 
     <header class="cabecalho">
+
         <a href="index.html">
             <img src="assets/logo.png" alt="RIObeirinhos" class="logo">
         </a>
 
         <nav class="menu" aria-label="Menu principal">
+
             <a href="index.html">Início</a>
             <a href="monitoramento.html">Monitoramento</a>
             <a href="mapa.html">Mapa do rio</a>
@@ -23,21 +33,33 @@
             <a href="ajudar.html">Como ajudar</a>
             <a href="sobre.html">Sobre nós</a>
             <a href="denunciar.html" class="botao">Denunciar</a>
+
         </nav>
+
     </header>
 
     <main>
 
-        <section class="pagina-titulo">
-            <span class="etiqueta">Participação cidadã</span>
+        <!-- APRESENTAÇÃO -->
 
-            <h1>Ajude a cuidar do Capibaribe</h1>
+        <section class="pagina-titulo">
+
+            <span class="etiqueta">
+                Ciência cidadã
+            </span>
+
+            <h1>O seu olhar importa.</h1>
 
             <p>
-                Encontrou lixo, descarte irregular ou alguma
-                alteração na água? Registre uma ocorrência.
+                Encontrou lixo, espuma, descarte irregular
+                ou alguma alteração na água?
+                Registre o que observou e ajude a compreender
+                melhor as condições do Capibaribe.
             </p>
+
         </section>
+
+        <!-- FORMULÁRIO -->
 
         <section class="situacao">
 
@@ -51,22 +73,59 @@
 
                 <form id="form-denuncia" class="formulario">
 
+                    <span class="etiqueta">
+                        Registro ambiental
+                    </span>
+
                     <h2>Registrar ocorrência</h2>
+
+                    <!-- TIPO DE OCORRÊNCIA -->
 
                     <label for="tipo-ocorrencia">
                         Tipo de ocorrência *
                     </label>
 
                     <select id="tipo-ocorrencia" required>
-                        <option value="">Selecione uma opção</option>
-                        <option value="Descarte de lixo">Descarte de lixo</option>
-                        <option value="Despejo de esgoto">Despejo de esgoto</option>
-                        <option value="Alteração na cor da água">Alteração na cor da água</option>
-                        <option value="Mau cheiro">Mau cheiro</option>
-                        <option value="Mortandade de peixes">Mortandade de peixes</option>
-                        <option value="Presença de óleo">Presença de óleo</option>
-                        <option value="Outros">Outros</option>
+
+                        <option value="">
+                            Selecione uma opção
+                        </option>
+
+                        <option value="Descarte de lixo">
+                            Descarte de lixo
+                        </option>
+
+                        <option value="Despejo de esgoto">
+                            Despejo de esgoto
+                        </option>
+
+                        <option value="Alteração na cor da água">
+                            Alteração na cor da água
+                        </option>
+
+                        <option value="Presença de espuma">
+                            Presença de espuma
+                        </option>
+
+                        <option value="Mau cheiro">
+                            Mau cheiro
+                        </option>
+
+                        <option value="Mortandade de peixes">
+                            Mortandade de peixes
+                        </option>
+
+                        <option value="Presença de óleo">
+                            Presença de óleo
+                        </option>
+
+                        <option value="Outros">
+                            Outros
+                        </option>
+
                     </select>
+
+                    <!-- DESCRIÇÃO -->
 
                     <label for="descricao">
                         Descreva o que aconteceu *
@@ -78,6 +137,8 @@
                         maxlength="1000"
                         placeholder="Conte o que você encontrou..."
                         required></textarea>
+
+                    <!-- LOCALIZAÇÃO -->
 
                     <label for="localizacao">
                         Localização da ocorrência *
@@ -93,10 +154,66 @@
                         type="button"
                         id="obter-localizacao"
                         class="botao-secundario">
+
                         Usar minha localização atual
+
                     </button>
 
                     <p id="status-localizacao" aria-live="polite"></p>
+
+                    <small>
+                        Utilize o GPS apenas se você estiver
+                        no local da ocorrência.
+                    </small>
+
+                    <!-- MAPA INTERATIVO -->
+
+                    <h3>Marque o local no mapa</h3>
+
+                    <p>
+                        Caso esteja longe da ocorrência,
+                        navegue pelo mapa e clique no ponto
+                        onde identificou o problema.
+                    </p>
+
+                    <div
+                        id="mapa-denuncia"
+                        aria-label="Mapa para selecionar a localização da ocorrência">
+                    </div>
+
+                    <!-- COORDENADAS -->
+
+                    <label for="latitude">
+                        Latitude (opcional)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="latitude"
+                        step="any"
+                        min="-90"
+                        max="90"
+                        placeholder="-8.055000">
+
+                    <label for="longitude">
+                        Longitude (opcional)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="longitude"
+                        step="any"
+                        min="-180"
+                        max="180"
+                        placeholder="-34.907000">
+
+                    <small>
+                        As coordenadas serão preenchidas
+                        automaticamente ao utilizar o GPS
+                        ou selecionar um ponto no mapa.
+                    </small>
+
+                    <!-- FOTOGRAFIA -->
 
                     <label for="foto">
                         Fotografia da ocorrência (opcional)
@@ -108,7 +225,8 @@
                         accept="image/jpeg,image/png,image/webp">
 
                     <small>
-                        Formatos JPG, PNG ou WEBP. Máximo de 2 MB.
+                        Formatos JPG, PNG ou WEBP.
+                        Tamanho máximo de 2 MB.
                     </small>
 
                     <img
@@ -121,41 +239,70 @@
                         ou informações pessoais.
                     </p>
 
+                    <!-- ENVIAR REGISTRO -->
+
                     <button type="submit" class="botao">
+
                         Registrar ocorrência
+
                     </button>
 
                     <p id="mensagem-denuncia" role="status"></p>
 
                 </form>
 
+                <!-- ORIENTAÇÕES -->
+
                 <aside class="orientacoes-denuncia">
+
+                    <span class="etiqueta">
+                        Orientações
+                    </span>
 
                     <h2>Antes de registrar</h2>
 
                     <h3>Priorize sua segurança</h3>
+
                     <p>
-                        Não entre no rio nem se aproxime de
-                        locais perigosos para fotografar.
+                        Não entre no rio nem se aproxime
+                        de locais perigosos para fotografar.
                     </p>
 
                     <h3>Seja específico</h3>
+
                     <p>
-                        Informe o local e descreva o problema
-                        com o máximo de clareza possível.
+                        Informe a localização exata da ocorrência,
+                        utilizando o GPS, o mapa ou um endereço.
+                        Descreva o problema com clareza.
                     </p>
 
                     <h3>Preserve sua privacidade</h3>
+
                     <p>
                         Não é necessário informar seu nome,
                         telefone ou documento.
                     </p>
 
+                    <h3>Registre apenas o que observou</h3>
+
+                    <p>
+                        Não é necessário identificar a causa
+                        da alteração ambiental.
+                        Descreva somente aquilo que percebeu.
+                    </p>
+
                     <h3>Denúncias oficiais</h3>
+
                     <p>
                         Este protótipo não substitui os canais
                         oficiais de denúncia ambiental.
                     </p>
+
+                    <a href="ajudar.html" class="botao-secundario">
+
+                        Conhecer os canais oficiais
+
+                    </a>
 
                 </aside>
 
@@ -165,15 +312,31 @@
 
     </main>
 
+    <!-- RODAPÉ -->
+
     <footer class="rodape">
+
         <img src="assets/logo.png" alt="RIObeirinhos">
-        <p>Tecnologia a favor do nosso rio.</p>
-        <p>Projeto acadêmico — CESAR School</p>
+
+        <p>O que o rio nos mostra que a gente não vê?</p>
+
+        <p>Grupo 04 · Ciência da Computação e Design</p>
+
+        <p>CESAR School · Recife, Pernambuco</p>
+
         <p>&copy; 2026 RIObeirinhos</p>
+
     </footer>
+
+    <!-- BIBLIOTECA DO MAPA -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- SCRIPTS DO PROJETO -->
 
     <script src="dados.js"></script>
     <script src="script.js"></script>
 
 </body>
+
 </html>

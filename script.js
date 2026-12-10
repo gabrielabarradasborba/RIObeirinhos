@@ -1,10 +1,12 @@
 
-// ==============================
-// MONITORAMENTO DOS SENSORES
-// ==============================
+// ==========================================
+// 1. MONITORAMENTO DOS SENSORES
+// ==========================================
 
 function formatarNumero(valor) {
-    return valor.toLocaleString("pt-BR");
+    return valor == null
+        ? "--"
+        : valor.toLocaleString("pt-BR");
 }
 
 async function carregarMedicoes() {
@@ -29,12 +31,14 @@ async function carregarMedicoes() {
     }
 
     const classificacaoPH =
+        dados.ph == null ? "indisponível" :
         dados.ph < 7 ? "ácido" :
         dados.ph > 7 ? "alcalino" : "neutro";
 
     const explicacoes = {
 
         temperatura: {
+
             titulo: "Temperatura da água",
 
             significado:
@@ -46,9 +50,11 @@ async function carregarMedicoes() {
 
             orientacao:
                 "Uma temperatura agradável não significa que a água esteja própria para banho."
+
         },
 
         ph: {
+
             titulo: "pH — Acidez da água",
 
             significado:
@@ -60,9 +66,11 @@ async function carregarMedicoes() {
 
             orientacao:
                 "Um pH próximo de 7 não garante que a água esteja limpa. Ainda pode existir contaminação por esgoto, microrganismos ou produtos químicos."
+
         },
 
         turbidez: {
+
             titulo: "Turbidez — Transparência da água",
 
             significado:
@@ -74,9 +82,11 @@ async function carregarMedicoes() {
 
             orientacao:
                 "Uma água transparente também pode estar contaminada. Não utilize apenas a aparência da água para decidir se é seguro entrar."
+
         },
 
         condutividade: {
+
             titulo: "Condutividade elétrica",
 
             significado:
@@ -88,11 +98,14 @@ async function carregarMedicoes() {
 
             orientacao:
                 "A condutividade isoladamente não permite identificar quais substâncias estão presentes nem determinar a segurança da água."
+
         }
 
     };
 
-    const botoes = document.querySelectorAll(".indicador-clicavel");
+    const botoes = document.querySelectorAll(
+        ".indicador-clicavel"
+    );
 
     botoes.forEach(botao => {
 
@@ -102,6 +115,10 @@ async function carregarMedicoes() {
 
             const sensor = botao.dataset.sensor;
             const info = explicacoes[sensor];
+
+            if (!info) {
+                return;
+            }
 
             document.getElementById("sensor-titulo")
                 .textContent = info.titulo;
@@ -116,8 +133,10 @@ async function carregarMedicoes() {
                 .textContent = info.orientacao;
 
             botoes.forEach(item => {
+
                 item.classList.remove("selecionado");
                 item.setAttribute("aria-pressed", "false");
+
             });
 
             botao.classList.add("selecionado");
@@ -129,12 +148,10 @@ async function carregarMedicoes() {
 
 }
 
-document.addEventListener("DOMContentLoaded", carregarMedicoes);
 
-
-// ==============================
-// MAPA INTERATIVO
-// ==============================
+// ==========================================
+// 2. MAPA INTERATIVO PRINCIPAL
+// ==========================================
 
 function iniciarMapa() {
 
@@ -145,55 +162,65 @@ function iniciarMapa() {
     }
 
     if (typeof L === "undefined") {
+
         elementoMapa.textContent =
             "Não foi possível carregar o mapa.";
+
         return;
+
     }
 
-    // Centralização inicial do mapa
-
     const mapa = L.map("mapa").setView(
-        [-8.055, -34.907], 13
+        [-8.055, -34.907],
+        13
     );
 
-    // Carregamento do OpenStreetMap
-
     L.tileLayer(
+
         "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+
         {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+
             maxZoom: 19
         }
+
     ).addTo(mapa);
 
 
-    // Identificação das coordenadas ao clicar
+    // EXIBIR COORDENADAS AO CLICAR
 
-    mapa.on("click", function(evento) {
+    mapa.on("click", function (evento) {
 
         const latitude = evento.latlng.lat.toFixed(6);
         const longitude = evento.latlng.lng.toFixed(6);
 
         L.popup()
+
             .setLatLng(evento.latlng)
+
             .setContent(
                 "<strong>Coordenadas do ponto</strong>" +
                 "<br>Latitude: " + latitude +
                 "<br>Longitude: " + longitude
             )
+
             .openOn(mapa);
 
     });
 
 
-    // Pontos de monitoramento e ocorrências
+    // PONTOS DE MONITORAMENTO
 
     const pontos = [];
 
     pontos.forEach(ponto => {
 
         L.circleMarker(
+
             [ponto.latitude, ponto.longitude],
+
             {
                 radius: 10,
                 color: "#FFFFFF",
@@ -201,8 +228,11 @@ function iniciarMapa() {
                 fillColor: ponto.cor,
                 fillOpacity: 0.9
             }
+
         )
+
         .addTo(mapa)
+
         .bindPopup(
             `<strong>${ponto.nome}</strong>
             <p>${ponto.descricao}</p>`
@@ -210,17 +240,93 @@ function iniciarMapa() {
 
     });
 
+
+    // OCORRÊNCIAS REGISTRADAS NESTE NAVEGADOR
+
+    try {
+
+        const ocorrencias = JSON.parse(
+
+            localStorage.getItem(
+                "riobeirinhos_ocorrencias"
+            ) || "[]"
+
+        );
+
+        ocorrencias.forEach(ocorrencia => {
+
+            if (!ocorrencia.coordenadas) {
+                return;
+            }
+
+            const { latitude, longitude } =
+                ocorrencia.coordenadas;
+
+            if (
+                !Number.isFinite(latitude) ||
+                !Number.isFinite(longitude) ||
+                latitude < -90 ||
+                latitude > 90 ||
+                longitude < -180 ||
+                longitude > 180
+            ) {
+                return;
+            }
+
+            const conteudo = document.createElement("div");
+
+            const titulo = document.createElement("strong");
+
+            titulo.textContent = ocorrencia.tipo;
+
+            const descricao = document.createElement("p");
+
+            descricao.textContent = ocorrencia.descricao;
+
+            const aviso = document.createElement("small");
+
+            aviso.textContent =
+                "Relato local — ainda não verificado.";
+
+            conteudo.appendChild(titulo);
+            conteudo.appendChild(descricao);
+            conteudo.appendChild(aviso);
+
+            L.circleMarker(
+
+                [latitude, longitude],
+
+                {
+                    radius: 8,
+                    color: "#FFFFFF",
+                    weight: 2,
+                    fillColor: "#287D75",
+                    fillOpacity: 0.9
+                }
+
+            )
+
+            .addTo(mapa)
+
+            .bindPopup(conteudo);
+
+        });
+
+    } catch (erro) {
+
+        console.error(
+            "Não foi possível carregar as ocorrências.",
+            erro
+        );
+
+    }
+
 }
 
-document.addEventListener(
-    "DOMContentLoaded",
-    iniciarMapa
-);
 
-
-// ==============================
-// SISTEMA DE ALERTAS
-// ==============================
+// ==========================================
+// 3. SISTEMA DE ALERTAS
+// ==========================================
 
 function iniciarAlertas() {
 
@@ -236,19 +342,30 @@ function iniciarAlertas() {
         alta: "Alta"
     };
 
-    const prioridades = ["baixa", "media", "alta"];
+    const prioridades = [
+        "baixa",
+        "media",
+        "alta"
+    ];
 
     prioridades.forEach(prioridade => {
 
         const quantidade = alertas.filter(
+
             alerta => alerta.prioridade === prioridade
+
         ).length;
 
         document.getElementById(
+
             "total-" + prioridade
+
         ).textContent = quantidade;
 
     });
+
+
+    // EXIBIR ALERTAS
 
     function exibirAlertas(filtro) {
 
@@ -267,6 +384,7 @@ function iniciarAlertas() {
                 "<p>Nenhum alerta encontrado.</p>";
 
             return;
+
         }
 
         filtrados.forEach(alerta => {
@@ -277,6 +395,7 @@ function iniciarAlertas() {
                 "cartao-alerta " + alerta.prioridade;
 
             artigo.innerHTML = `
+
                 <span class="prioridade">
                     Prioridade ${nomesPrioridades[alerta.prioridade]}
                 </span>
@@ -292,6 +411,7 @@ function iniciarAlertas() {
                 <p class="origem-alerta">
                     ${alerta.origem}
                 </p>
+
             `;
 
             lista.appendChild(artigo);
@@ -300,20 +420,28 @@ function iniciarAlertas() {
 
     }
 
+
+    // FILTROS DE PRIORIDADE
+
     const filtros = document.querySelectorAll(".filtro");
 
     filtros.forEach(botao => {
 
         botao.setAttribute(
+
             "aria-pressed",
+
             String(botao.classList.contains("ativo"))
+
         );
 
         botao.addEventListener("click", () => {
 
             filtros.forEach(item => {
+
                 item.classList.remove("ativo");
                 item.setAttribute("aria-pressed", "false");
+
             });
 
             botao.classList.add("ativo");
@@ -329,19 +457,15 @@ function iniciarAlertas() {
 
 }
 
-document.addEventListener(
-    "DOMContentLoaded",
-    iniciarAlertas
-);
 
-
-// ==============================
-// REGISTRO DE OCORRÊNCIAS
-// ==============================
+// ==========================================
+// 4. REGISTRO DE OCORRÊNCIAS
+// ==========================================
 
 function iniciarDenuncias() {
 
-    const formulario = document.getElementById("form-denuncia");
+    const formulario =
+        document.getElementById("form-denuncia");
 
     if (!formulario) {
         return;
@@ -356,6 +480,12 @@ function iniciarDenuncias() {
     const statusLocalizacao =
         document.getElementById("status-localizacao");
 
+    const latitude =
+        document.getElementById("latitude");
+
+    const longitude =
+        document.getElementById("longitude");
+
     const campoFoto =
         document.getElementById("foto");
 
@@ -365,17 +495,160 @@ function iniciarDenuncias() {
     const mensagem =
         document.getElementById("mensagem-denuncia");
 
+
     let coordenadas = null;
     let fotoBase64 = null;
     let carregandoFoto = false;
 
+    let mapaDenuncia = null;
+    let marcador = null;
 
+
+    // ======================================
+    // ATUALIZAR LOCALIZAÇÃO
+    // ======================================
+
+    function marcarLocalizacao(
+        lat,
+        lng,
+        texto,
+        precisao = null
+    ) {
+
+        coordenadas = {
+
+            latitude: lat,
+            longitude: lng,
+            precisao: precisao
+
+        };
+
+        latitude.value = lat.toFixed(6);
+
+        longitude.value = lng.toFixed(6);
+
+        campoLocalizacao.value =
+            latitude.value + ", " + longitude.value;
+
+        statusLocalizacao.textContent = texto;
+
+
+        // ATUALIZAR MARCADOR
+
+        if (mapaDenuncia) {
+
+            if (marcador) {
+
+                marcador.setLatLng([lat, lng]);
+
+            } else {
+
+                marcador = L.circleMarker(
+
+                    [lat, lng],
+
+                    {
+                        radius: 10,
+                        color: "#FFFFFF",
+                        weight: 3,
+                        fillColor: "#287D75",
+                        fillOpacity: 1
+                    }
+
+                ).addTo(mapaDenuncia);
+
+            }
+
+            marcador.bindPopup(
+                "Localização da ocorrência"
+            );
+
+            mapaDenuncia.setView(
+
+                [lat, lng],
+
+                Math.max(
+                    mapaDenuncia.getZoom(),
+                    15
+                )
+
+            );
+
+        }
+
+    }
+
+
+    function removerMarcador() {
+
+        if (marcador) {
+
+            marcador.remove();
+            marcador = null;
+
+        }
+
+    }
+
+
+    // ======================================
+    // MAPA PARA SELECIONAR LOCALIZAÇÃO
+    // ======================================
+
+    if (typeof L !== "undefined") {
+
+        mapaDenuncia = L.map(
+            "mapa-denuncia"
+        ).setView(
+
+            [-8.055, -34.907],
+
+            13
+
+        );
+
+        L.tileLayer(
+
+            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+
+            {
+                attribution:
+                    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+
+                maxZoom: 19
+            }
+
+        ).addTo(mapaDenuncia);
+
+
+        // SELECIONAR UM PONTO NO MAPA
+
+        mapaDenuncia.on("click", function (evento) {
+
+            marcarLocalizacao(
+
+                evento.latlng.lat,
+
+                evento.latlng.lng,
+
+                "Localização selecionada no mapa."
+
+            );
+
+        });
+
+    } else {
+
+        document.getElementById("mapa-denuncia")
+            .textContent =
+            "Mapa indisponível. Informe o endereço ou as coordenadas.";
+
+    }
+
+
+    // ======================================
     // LOCALIZAÇÃO POR GPS
-
-    campoLocalizacao.addEventListener("input", () => {
-        coordenadas = null;
-        statusLocalizacao.textContent = "";
-    });
+    // ======================================
 
     botaoLocalizacao.addEventListener("click", () => {
 
@@ -385,6 +658,7 @@ function iniciarDenuncias() {
                 "Seu navegador não oferece suporte à localização.";
 
             return;
+
         }
 
         statusLocalizacao.textContent =
@@ -396,17 +670,30 @@ function iniciarDenuncias() {
 
             posicao => {
 
-                coordenadas = {
-                    latitude: posicao.coords.latitude,
-                    longitude: posicao.coords.longitude
-                };
+                const lat =
+                    posicao.coords.latitude;
 
-                campoLocalizacao.value =
-                    coordenadas.latitude.toFixed(6) + ", " +
-                    coordenadas.longitude.toFixed(6);
+                const lng =
+                    posicao.coords.longitude;
 
-                statusLocalizacao.textContent =
-                    "Localização obtida com sucesso.";
+                const precisao = Math.round(
+
+                    posicao.coords.accuracy
+
+                );
+
+                marcarLocalizacao(
+
+                    lat,
+
+                    lng,
+
+                    "Localização obtida. Precisão estimada: ±"
+                    + precisao + " metros.",
+
+                    precisao
+
+                );
 
                 botaoLocalizacao.disabled = false;
 
@@ -414,10 +701,9 @@ function iniciarDenuncias() {
 
             erro => {
 
-                coordenadas = null;
-
                 statusLocalizacao.textContent =
-                    "Não foi possível obter sua localização. Informe o endereço manualmente.";
+                    "Não foi possível obter sua localização. " +
+                    "Selecione o ponto no mapa ou informe o endereço.";
 
                 botaoLocalizacao.disabled = false;
 
@@ -434,25 +720,134 @@ function iniciarDenuncias() {
     });
 
 
+    // ======================================
+    // ENDEREÇO DIGITADO MANUALMENTE
+    // ======================================
+
+    campoLocalizacao.addEventListener("input", () => {
+
+        coordenadas = null;
+
+        latitude.value = "";
+        longitude.value = "";
+
+        statusLocalizacao.textContent =
+            "Localização informada manualmente.";
+
+        removerMarcador();
+
+    });
+
+
+    // ======================================
+    // COORDENADAS MANUAIS
+    // ======================================
+
+    function atualizarCoordenadasManuais() {
+
+        coordenadas = null;
+
+        if (
+            latitude.value === "" ||
+            longitude.value === ""
+        ) {
+
+            removerMarcador();
+
+            statusLocalizacao.textContent =
+                "Informe as duas coordenadas ou utilize o endereço.";
+
+            return;
+
+        }
+
+        const lat = Number(latitude.value);
+
+        const lng = Number(longitude.value);
+
+        if (
+
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            lat < -90 ||
+            lat > 90 ||
+            lng < -180 ||
+            lng > 180
+
+        ) {
+
+            removerMarcador();
+
+            statusLocalizacao.textContent =
+                "Coordenadas inválidas.";
+
+            return;
+
+        }
+
+        marcarLocalizacao(
+
+            lat,
+
+            lng,
+
+            "Coordenadas informadas manualmente."
+
+        );
+
+    }
+
+    latitude.addEventListener(
+
+        "change",
+
+        atualizarCoordenadasManuais
+
+    );
+
+    longitude.addEventListener(
+
+        "change",
+
+        atualizarCoordenadasManuais
+
+    );
+
+
+    // ======================================
     // ANEXAR E VISUALIZAR FOTOGRAFIA
+    // ======================================
 
     campoFoto.addEventListener("change", () => {
 
         const arquivo = campoFoto.files[0];
 
         fotoBase64 = null;
+
         previewFoto.hidden = true;
+
+        previewFoto.removeAttribute("src");
+
         mensagem.textContent = "";
+
         carregandoFoto = false;
+
 
         if (!arquivo) {
             return;
         }
 
+
+        // FORMATOS PERMITIDOS
+
         const formatosPermitidos = [
+
             "image/jpeg",
+
             "image/png",
+
             "image/webp"
+
         ];
 
         if (!formatosPermitidos.includes(arquivo.type)) {
@@ -461,9 +856,13 @@ function iniciarDenuncias() {
                 "Selecione uma imagem JPG, PNG ou WEBP.";
 
             campoFoto.value = "";
+
             return;
 
         }
+
+
+        // LIMITE DE TAMANHO: 2 MB
 
         if (arquivo.size > 2 * 1024 * 1024) {
 
@@ -471,9 +870,13 @@ function iniciarDenuncias() {
                 "A fotografia deve ter no máximo 2 MB.";
 
             campoFoto.value = "";
+
             return;
 
         }
+
+
+        // LEITURA DA IMAGEM
 
         const leitor = new FileReader();
 
@@ -488,15 +891,22 @@ function iniciarDenuncias() {
             fotoBase64 = evento.target.result;
 
             previewFoto.src = fotoBase64;
+
             previewFoto.hidden = false;
 
             carregandoFoto = false;
 
         };
 
+
         leitor.onerror = () => {
 
+            if (campoFoto.files[0] !== arquivo) {
+                return;
+            }
+
             carregandoFoto = false;
+
             campoFoto.value = "";
 
             mensagem.textContent =
@@ -509,41 +919,133 @@ function iniciarDenuncias() {
     });
 
 
+    // ======================================
     // REGISTRAR OCORRÊNCIA
+    // ======================================
 
     formulario.addEventListener("submit", evento => {
 
         evento.preventDefault();
 
-        if (carregandoFoto || botaoLocalizacao.disabled) {
+
+        if (
+
+            carregandoFoto ||
+
+            botaoLocalizacao.disabled
+
+        ) {
 
             mensagem.textContent =
                 "Aguarde o carregamento antes de registrar.";
 
             return;
+
         }
 
-        const descricao =
-            document.getElementById("descricao").value.trim();
 
-        const localizacao = campoLocalizacao.value.trim();
+        const tipo = document.getElementById(
+            "tipo-ocorrencia"
+        ).value;
 
-        if (!descricao || !localizacao) {
+        const descricao = document.getElementById(
+            "descricao"
+        ).value.trim();
+
+        const localizacao =
+            campoLocalizacao.value.trim();
+
+
+        // VALIDAR CAMPOS OBRIGATÓRIOS
+
+        if (!tipo || !descricao || !localizacao) {
 
             mensagem.textContent =
-                "Preencha a descrição e a localização.";
+                "Preencha todos os campos obrigatórios.";
 
             return;
 
         }
 
+
+        // VALIDAR COORDENADAS
+
+        if (
+
+            (latitude.value === "") !==
+
+            (longitude.value === "")
+
+        ) {
+
+            mensagem.textContent =
+                "Preencha as duas coordenadas ou deixe ambas vazias.";
+
+            return;
+
+        }
+
+
+        if (
+
+            latitude.value !== "" &&
+
+            longitude.value !== ""
+
+        ) {
+
+            const lat = Number(latitude.value);
+
+            const lng = Number(longitude.value);
+
+            if (
+
+                !Number.isFinite(lat) ||
+                !Number.isFinite(lng) ||
+                lat < -90 ||
+                lat > 90 ||
+                lng < -180 ||
+                lng > 180
+
+            ) {
+
+                mensagem.textContent =
+                    "Informe coordenadas válidas.";
+
+                return;
+
+            }
+
+            const precisao = coordenadas &&
+                coordenadas.latitude.toFixed(6) === lat.toFixed(6) &&
+                coordenadas.longitude.toFixed(6) === lng.toFixed(6)
+                ? coordenadas.precisao
+                : null;
+
+            coordenadas = {
+
+                latitude: lat,
+
+                longitude: lng,
+
+                precisao: precisao
+
+            };
+
+        } else {
+
+            coordenadas = null;
+
+        }
+
+
+        // CRIAR REGISTRO
+
         const ocorrencia = {
 
             id: Date.now(),
 
-            tipo: document.getElementById(
-                "tipo-ocorrencia"
-            ).value,
+            tipo: tipo,
 
             descricao: descricao,
 
@@ -559,43 +1061,98 @@ function iniciarDenuncias() {
 
         };
 
+
+        // SALVAR NO NAVEGADOR
+
         try {
 
             const ocorrencias = JSON.parse(
-                localStorage.getItem("riobeirinhos_ocorrencias")
-                || "[]"
+
+                localStorage.getItem(
+
+                    "riobeirinhos_ocorrencias"
+
+                ) || "[]"
+
             );
 
             ocorrencias.push(ocorrencia);
 
             localStorage.setItem(
+
                 "riobeirinhos_ocorrencias",
+
                 JSON.stringify(ocorrencias)
+
             );
+
+
+            // LIMPAR FORMULÁRIO
 
             formulario.reset();
 
             coordenadas = null;
+
             fotoBase64 = null;
 
             previewFoto.hidden = true;
+
             previewFoto.removeAttribute("src");
 
             statusLocalizacao.textContent = "";
 
+            removerMarcador();
+
+
+            if (mapaDenuncia) {
+
+                mapaDenuncia.setView(
+
+                    [-8.055, -34.907],
+
+                    13
+
+                );
+
+            }
+
+
             mensagem.textContent =
-                "Ocorrência salva neste navegador com sucesso! Obrigado por ajudar a cuidar do Capibaribe.";
+                "Ocorrência salva neste navegador com sucesso! " +
+                "Obrigado por ajudar a cuidar do Capibaribe.";
+
 
         } catch (erro) {
 
             mensagem.textContent =
-                "Não foi possível salvar. O armazenamento do navegador pode estar cheio.";
+                "Não foi possível salvar. " +
+                "O armazenamento do navegador pode estar cheio.";
 
         }
 
     });
 
 }
+
+
+// ==========================================
+// 5. INICIALIZAÇÃO DO SITE
+// ==========================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    carregarMedicoes
+);
+
+document.addEventListener(
+    "DOMContentLoaded",
+    iniciarMapa
+);
+
+document.addEventListener(
+    "DOMContentLoaded",
+    iniciarAlertas
+);
 
 document.addEventListener(
     "DOMContentLoaded",

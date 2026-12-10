@@ -995,3 +995,250 @@ h2 {
     }
 
 }
+/* ==========================================
+   NOVA IDENTIDADE VISUAL — RIOBEIRINHOS
+========================================== */
+
+:root {
+    --verde: #287D75;
+    --verde-escuro: #204B49;
+    --verde-claro: #EAF3F2;
+    --fundo: #F5F9F7;
+    --texto: #204B49;
+    --borda: #B6CEC8;
+    --branco: #FFFFFF;
+}
+
+/* CABEÇALHO E NAVEGAÇÃO */
+
+.cabecalho {
+    background-color: var(--fundo);
+    padding: 24px 5%;
+}
+
+.logo {
+    width: 150px;
+}
+
+.menu a {
+    font-weight: normal;
+}
+
+.menu .ativo {
+    border-bottom: 2px solid var(--verde);
+}
+
+/* TIPOGRAFIA */
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+/* PÁGINA INICIAL */
+
+.hero {
+    margin: 28px 5% 0;
+    padding: 55px 7%;
+    min-height: 470px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #ECF4F380,
+            #D3E6E920
+        ),
+        url("assets/agua.webp") center / cover;
+}
+
+.hero-marca {
+    display: block;
+    width: min(100%, 660px);
+    margin: 18px 0 24px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 3.8vw, 49px);
+    letter-spacing: 0;
+}
+
+.etiqueta {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+/* BOTÕES */
+
+.botao,
+.botao-secundario,
+.filtro {
+    border-radius: 2px;
+    font-weight: normal;
+}
+
+.botao:hover {
+    transform: none;
+}
+
+/* SEÇÕES */
+
+.situacao,
+.participacao,
+.iniciativas {
+    background-color: var(--fundo);
+}
+
+/* INDICADORES DOS SENSORES */
+
+.indicadores {
+    gap: 0;
+    border-bottom: 1px solid var(--borda);
+    border-top: 1px solid var(--borda);
+}
+
+.indicador {
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--borda);
+    border-radius: 0;
+    box-shadow: none;
+    text-align: left;
+}
+
+.indicador:last-child {
+    border-right: 0;
+}
+
+.indicador:hover {
+    transform: none;
+    background-color: #E6EFEC;
+}
+
+.indicador strong {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ESTILO EDITORIAL */
+
+.pilares article,
+.iniciativa,
+.etapa-projeto,
+.tecnologias-projeto article,
+.cartao-alerta,
+.formulario,
+.orientacoes-denuncia,
+.explicacao-sensor,
+.marca-projeto {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    border: 0;
+    border-top: 1px solid var(--borda);
+    padding: 24px 0;
+}
+
+.numero-acao,
+.etapa-projeto span {
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+/* TÍTULOS DAS PÁGINAS INTERNAS */
+
+.pagina-titulo {
+    background-color: var(--verde-claro);
+    padding: 55px 8%;
+}
+
+/* EQUIPE DO PROJETO */
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 30px;
+    margin-top: 24px;
+}
+
+.team article {
+    border-top: 1px solid var(--borda);
+    padding: 20px 0;
+}
+
+.team h3 {
+    overflow-wrap: anywhere;
+}
+
+.team .small {
+    font-size: 14px;
+    color: #55716E;
+}
+
+.team a {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* MAPA DE LOCALIZAÇÃO DOS RELATOS */
+
+#mapa-denuncia {
+    height: 290px;
+    margin: 12px 0;
+    border: 1px solid var(--borda);
+    z-index: 0;
+}
+
+/* FORMULÁRIOS */
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+    border-radius: 0;
+}
+
+/* RODAPÉ */
+
+.rodape {
+    background-color: var(--fundo);
+    color: var(--texto);
+    border-top: 1px solid var(--borda);
+}
+
+.rodape img {
+    width: 145px;
+}
+
+/* RESPONSIVIDADE PARA CELULAR */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 30px 6%;
+        min-height: 380px;
+    }
+
+    .team {
+        grid-template-columns: 1fr;
+    }
+
+    .indicador {
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .menu {
+        gap: 12px;
+    }
+
+    .hero-marca {
+        margin: 12px 0;
+    }
+}
