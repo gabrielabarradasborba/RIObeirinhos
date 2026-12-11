@@ -313,3 +313,10 @@ Essa abordagem permitirá identificar alterações significativas em relação �
 A plataforma utiliza a API Geoapify para converter coordenadas geográficas em endereços aproximados.
 
 O usuário pode obter sua localização pelo GPS ou selecionar e ajustar diretamente um ponto no mapa.
+
+
+## Esquemático eletrônico
+
+![Esquemático eletrônico do RIObeirinhos](docs/esquema-riobeirinho.png)
+
+[Arquivo editável no Fritzing](docs/esquema-riobeirinho.fzz)
