@@ -278,3 +278,38 @@ CESAR School
 Recife, Pernambuco — 2026
 
 Tecnologia a favor do nosso rio.
+
+
+## Documentação do projeto
+
+A documentação abaixo apresenta as informações necessárias para compreender, montar e reproduzir o protótipo.
+
+- [Artigo tutorial](docs/artigo-tutorial.md)
+- [Esquemático eletrônico editável — Fritzing](docs/esquema-riobeirinho.fzz)
+- [Código-fonte do Arduino](arduino/riobeirinhos/riobeirinhos.ino)
+
+## Estrutura hidráulica
+
+O protótipo utiliza um sistema de recirculação contínua da água, com dois compartimentos de medição.
+
+```mermaid
+flowchart TD
+    A[Reservatório inferior] --> B[Bomba Soma SM-350]
+    B --> C[Compartimento 1 - pH]
+    C --> D[Compartimento 2 - TDS, temperatura e turbidez]
+    D --> A
+```
+
+A separação dos sensores foi implementada para reduzir a interferência observada durante os testes.
+
+## Monitoramento adaptativo
+
+Como evolução futura, o RIObeirinhos propõe a utilização de uma linha de base adaptativa, construída a partir da mediana móvel das medições históricas de cada trecho do Rio Capibaribe.
+
+Essa abordagem permitirá identificar alterações significativas em relação às condições habituais do rio, sem confundir estabilidade ambiental com ausência de poluição.
+
+## Localização das ocorrências
+
+A plataforma utiliza a API Geoapify para converter coordenadas geográficas em endereços aproximados.
+
+O usuário pode obter sua localização pelo GPS ou selecionar e ajustar diretamente um ponto no mapa.
